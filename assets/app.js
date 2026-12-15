@@ -243,21 +243,40 @@ function montarDistribuicao(lista) {
 
 /* ---------- ficha ---------- */
 
-function rotear() {
-  const casa = document.getElementById('inicio');
-  const painel = document.getElementById('ficha');
-  const m = location.hash.match(/^#\/iniciativa\/(.+)$/);
-  const alvo = m && INICIATIVAS.find(i => i.slug === decodeURIComponent(m[1]));
+const ABAS = ['bh', 'hortas', 'sobre', 'contato', 'dados'];
+const ABA_PADRAO = 'bh';
 
-  if (!alvo) {
-    painel.classList.add('oculto');
-    casa.classList.remove('oculto');
-    if (mapa) setTimeout(() => mapa.invalidateSize(), 60);
+function mostrarAba(aba) {
+  ABAS.forEach(nome => {
+    document.getElementById('painel-' + nome).classList.toggle('oculto', nome !== aba);
+  });
+  document.getElementById('ficha').classList.add('oculto');
+  document.querySelectorAll('nav .vinculos a').forEach(a => {
+    a.classList.toggle('ativa', a.dataset.aba === aba);
+    if (a.dataset.aba === aba) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  });
+  if (aba === 'bh' && mapa) setTimeout(() => mapa.invalidateSize(), 60);
+}
+
+function rotear() {
+  const rota = location.hash.replace(/^#\/?/, '');
+  const ficha = rota.match(/^iniciativa\/(.+)$/);
+  const alvo = ficha && INICIATIVAS.find(i => i.slug === decodeURIComponent(ficha[1]));
+
+  if (alvo) {
+    ABAS.forEach(nome => document.getElementById('painel-' + nome).classList.add('oculto'));
+    document.getElementById('ficha').classList.remove('oculto');
+    document.querySelectorAll('nav .vinculos a').forEach(a => {
+      a.classList.toggle('ativa', a.dataset.aba === 'hortas');
+    });
+    montarFicha(alvo);
+    window.scrollTo({ top: 0, behavior: 'auto' });
     return;
   }
-  casa.classList.add('oculto');
-  painel.classList.remove('oculto');
-  montarFicha(alvo);
+
+  mostrarAba(ABAS.includes(rota) ? rota : ABA_PADRAO);
+  if (!ABAS.includes(rota) && rota !== '') history.replaceState(null, '', '#/' + ABA_PADRAO);
   window.scrollTo({ top: 0, behavior: 'auto' });
 }
 
@@ -274,7 +293,7 @@ function montarFicha(i) {
 
   document.getElementById('ficha').innerHTML =
     '<div class="envelope">' +
-      '<a class="voltar" href="#acervo">Voltar ao acervo</a>' +
+      '<a class="voltar" href="#/hortas">Voltar às hortas urbanas</a>' +
       '<h1>' + i.nome + '</h1>' +
       (i.nome_completo ? '<p class="extenso">' + i.nome_completo + '</p>' : '') +
       '<p class="marcador" style="--cor:' + tipo.hex + '">' + tipo.rotulo + '</p>' +
@@ -285,9 +304,10 @@ function montarFicha(i) {
             : '<p class="pendente">A descrição desta iniciativa ainda não foi escrita. ' +
               'O que se sabe até aqui está nos dados ao lado.</p>') +
           (galeria.length
-            ? '<div class="galeria">' + galeria.map(g =>
+            ? '<div class="galeria">' + galeria.map((g, n) =>
                 '<figure><img src="assets/fotos/' + g.arquivo + '" alt="' + g.legenda +
-                '" loading="lazy"><figcaption>' + g.legenda + '</figcaption></figure>').join('') +
+                '" loading="lazy" data-foto="' + (n + 1) + '"><figcaption>' + g.legenda +
+                '</figcaption></figure>').join('') +
               '</div>'
             : '') +
           (i.parcerias && i.parcerias.length
@@ -299,8 +319,14 @@ function montarFicha(i) {
         '</div>' +
         '<div>' +
           (capa ? '<figure class="abre-ficha">' +
-              '<img src="assets/fotos/' + capa.arquivo + '" alt="' + capa.legenda + '">' +
-              '<figcaption>' + capa.legenda + '</figcaption></figure>' : '') +
+              '<img src="assets/fotos/' + capa.arquivo + '" alt="' + capa.legenda +
+              '" data-foto="0">' +
+              '<figcaption>' + capa.legenda + '</figcaption></figure>' +
+              ((i.imagens || []).length > 1
+                ? '<button class="ver-todas" type="button" data-foto="0">' +
+                  'Arquivo de fotos<span class="quantas">' + i.imagens.length + '</span></button>'
+                : '')
+            : '') +
           '<div class="mini" id="mini-mapa"></div>' +
           '<dl>' +
             linhaDado('Endereço', i.endereco) +
@@ -316,6 +342,10 @@ function montarFicha(i) {
         '</div>' +
       '</div>' +
     '</div>';
+
+  document.querySelectorAll('#ficha [data-foto]').forEach(el => {
+    el.addEventListener('click', () => abrirVisor(i.imagens, Number(el.dataset.foto)));
+  });
 
   const mini = L.map('mini-mapa', {
     zoomControl: false, scrollWheelZoom: false, dragging: false,
@@ -348,3 +378,71 @@ document.addEventListener('DOMContentLoaded', () => {
     if (ACERVO) { montarRodape(); clearInterval(esperar); }
   }, 60);
 });
+
+
+/* ---------- visualizador de fotografias ---------- */
+
+const visor = {
+  caixa: null, imagens: [], indice: 0, origem: null
+};
+
+function abrirVisor(imagens, indice) {
+  if (!imagens || !imagens.length) return;
+  visor.imagens = imagens;
+  visor.indice = indice || 0;
+  visor.origem = document.activeElement;
+  visor.caixa.classList.remove('oculto');
+  document.body.style.overflow = 'hidden';
+  pintarVisor();
+  document.getElementById('visor-fechar').focus();
+}
+
+function fecharVisor() {
+  visor.caixa.classList.add('oculto');
+  document.body.style.overflow = '';
+  if (visor.origem && visor.origem.focus) visor.origem.focus();
+}
+
+function passarVisor(passo) {
+  const total = visor.imagens.length;
+  visor.indice = (visor.indice + passo + total) % total;
+  pintarVisor();
+}
+
+function pintarVisor() {
+  const foto = visor.imagens[visor.indice];
+  const img = document.getElementById('visor-img');
+  img.src = 'assets/fotos/' + foto.arquivo;
+  img.alt = foto.legenda || '';
+  document.getElementById('visor-legenda').textContent = foto.legenda || '';
+  document.getElementById('visor-contagem').textContent =
+    (visor.indice + 1) + ' de ' + visor.imagens.length +
+    (foto.credito ? ' · ' + foto.credito : '');
+}
+
+function prepararVisor() {
+  visor.caixa = document.getElementById('visor');
+  document.getElementById('visor-fechar').addEventListener('click', fecharVisor);
+  document.getElementById('visor-anterior').addEventListener('click', () => passarVisor(-1));
+  document.getElementById('visor-proxima').addEventListener('click', () => passarVisor(1));
+  visor.caixa.addEventListener('click', e => { if (e.target === visor.caixa) fecharVisor(); });
+
+  document.addEventListener('keydown', e => {
+    if (visor.caixa.classList.contains('oculto')) return;
+    if (e.key === 'Escape') fecharVisor();
+    if (e.key === 'ArrowLeft') passarVisor(-1);
+    if (e.key === 'ArrowRight') passarVisor(1);
+  });
+
+  // deslizar o dedo no celular
+  let x0 = null;
+  visor.caixa.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  visor.caixa.addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 48) passarVisor(dx < 0 ? 1 : -1);
+    x0 = null;
+  }, { passive: true });
+}
+
+prepararVisor();

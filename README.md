@@ -17,6 +17,17 @@ toque o libera, para que a rolagem da página não fique presa dentro do mapa. A
 regionais — inclusive as que ainda não têm registro, que é o que normalmente
 interessa num acervo em construção.
 
+## Navegação
+
+O site tem quatro abas, servidas pelo mesmo arquivo `index.html` e trocadas
+pelo endereço: `#/bh` (mapa, abertura padrão), `#/hortas` (o acervo),
+`#/sobre` (origem no projeto de extensão) e `#/contato`. A página de dados
+fica em `#/dados`, e cada ficha em `#/iniciativa/<slug>` — endereços estáveis,
+que podem ser enviados a alguém.
+
+O Arquivo de fotos abre sobre a ficha: percorre todas as imagens da
+iniciativa com setas, teclado (← → Esc) e deslize do dedo no celular.
+
 ## Estrutura
 
 ```

@@ -9,24 +9,24 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400&display=swap">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="assets/estilo.css?v=12">
+<link rel="stylesheet" href="assets/estilo.css?v=17">
 </head>
 <body>
 
 <nav>
   <div class="envelope">
-    <a class="marca" href="#"><span class="prefixo">Projeto</span> <span class="nome-marca">“Onde a Cidade Planta”</span></a>
-    <div class="vinculos">
-      <a href="#acervo">Acervo</a>
-      <a href="#origem">O projeto</a>
-      <a href="#dados">Dados</a>
+    <a class="marca" href="#/bh"><span class="prefixo">Projeto</span> <span class="nome-marca">“Onde a Cidade Planta”</span></a>
+    <div class="vinculos" role="tablist">
+      <a href="#/sobre" data-aba="sobre">Sobre nós</a>
+      <a href="#/hortas" data-aba="hortas">Hortas urbanas</a>
+      <a href="#/bh" data-aba="bh">Belo Horizonte</a>
+      <a href="#/contato" data-aba="contato">Contato</a>
     </div>
   </div>
 </nav>
 
-<!-- ===== página inicial ===== -->
-<div id="inicio">
-
+<!-- ===== Belo Horizonte ===== -->
+<div class="painel" id="painel-bh">
   <header class="abertura">
     <div class="envelope">
       <div class="grade-abertura">
@@ -73,24 +73,30 @@
       </div>
     </div>
   </header>
+</div>
 
-  <section id="acervo">
+<!-- ===== Hortas urbanas ===== -->
+<div class="painel oculto" id="painel-hortas">
+  <section>
     <div class="envelope">
-      <h2>O acervo</h2>
-      <p class="conduz">Cada iniciativa tem uma ficha com endereço, regional, coordenadas e o que se sabe sobre seu funcionamento. O acervo começa pelas hortas e se abre a outras formas de organização agroalimentar da cidade.</p>
+      <h2>Hortas urbanas</h2>
+      <p class="conduz">Cada iniciativa tem uma ficha com endereço, regional, coordenadas, fotografias e o que se sabe sobre seu funcionamento. O acervo começa pelas hortas e se abre a outras formas de organização agroalimentar da cidade.</p>
       <div id="lista-acervo"></div>
     </div>
   </section>
+</div>
 
-  <section id="origem">
+<!-- ===== Sobre nós ===== -->
+<div class="painel oculto" id="painel-sobre">
+  <section>
     <div class="envelope">
-      <h2>De onde vem este acervo</h2>
+      <h2>Sobre nós</h2>
       <div class="texto-longo">
         <p>Esta plataforma é o Mapa Digital dos Lugares de Aterragem, previsto desde o início
         no projeto de extensão <strong>Onde aterrar em Belo Horizonte: cartografando lugares de
         aterragem e experiências de convivência no Antropoceno</strong>, coordenado pelo professor
         Valderí de Castro Alcântara na Faculdade de Ciências Econômicas da UFMG e vinculado à
-        Rede ECOS.</p>
+        Rede ECOS — Núcleo de Estudos em Composições Organizacionais e Socioambientais.</p>
 
         <p>O projeto parte de uma pergunta de Bruno Latour: diante da crise ambiental, enquanto
         alguns procuram fugir da Terra, a urgência de nosso tempo está em encontrar onde aterrar —
@@ -120,20 +126,69 @@
       </div>
     </div>
   </section>
+</div>
 
-  <section id="dados">
+<!-- ===== Contato ===== -->
+<div class="painel oculto" id="painel-contato">
+  <section>
+    <div class="envelope">
+      <h2>Contato</h2>
+      <p class="conduz">Conhece uma horta, feira ou coletivo que deveria estar neste acervo? Participa de alguma das iniciativas mapeadas e quer corrigir ou completar uma ficha? Escreva — o acervo cresce por esse caminho.</p>
+      <div class="grade-contato">
+        <div>
+          <h3>Coordenação</h3>
+          <p>Prof. Valderí de Castro Alcântara<br>
+          Departamento de Ciências Administrativas<br>
+          Faculdade de Ciências Econômicas — UFMG</p>
+          <p><a href="mailto:valderialcantara@face.ufmg.br">valderialcantara@face.ufmg.br</a></p>
+        </div>
+        <div>
+          <h3>Onde estamos</h3>
+          <p>FACE/UFMG<br>
+          Av. Antônio Carlos, 6627 — Pampulha<br>
+          Belo Horizonte, MG</p>
+        </div>
+        <div>
+          <h3>Nas redes</h3>
+          <p><a href="https://www.instagram.com/ondeaterrarbh/">@ondeaterrarbh</a><br>
+          <a href="https://www.instagram.com/rede.ecos/">@rede.ecos</a></p>
+          <p><a href="https://github.com/OndeAterrarBeloHorizonte/onde-a-cidade-planta">Código e dados no GitHub</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== Dados ===== -->
+<div class="painel oculto" id="painel-dados">
+  <section>
     <div class="envelope">
       <h2>Como este acervo é feito</h2>
       <p class="conduz">Os registros ficam em um único arquivo aberto, versionado junto com o site. Qualquer pessoa pode baixar a base, conferir de onde veio cada informação e reutilizá-la — é o mesmo arquivo que alimenta o mapa e as fichas, sem banco de dados intermediário.</p>
-      <dl class="ficha" style="padding:0; display:grid; grid-template-columns:auto 1fr; gap:12px 20px; max-width:620px; font-size:15px">
+      <dl class="lista-dados">
         <dt>Base</dt><dd><a href="data/iniciativas.json">iniciativas.json</a> — registros completos</dd>
+        <dt>Pontos</dt><dd><a href="data/pontos.geojson">pontos.geojson</a> — para QGIS, R ou GeoPandas</dd>
+        <dt>Tabela</dt><dd><a href="data/acervo.csv">acervo.csv</a> — para planilha</dd>
         <dt>Geometria</dt><dd><a href="data/bh-limite.geojson">bh-limite.geojson</a> — limite municipal, malha do IBGE simplificada</dd>
         <dt>Precisão</dt><dd>Os pontos estão geocodificados no nível da rua, não do número. O campo <code>precisao</code> de cada registro declara isso.</dd>
-        <dt>Correções</dt><dd id="contato-correcoes">Informações desatualizadas ou ausentes podem ser corrigidas por quem mantém o acervo.</dd>
+        <dt>Fotografias</dt><dd>Publicamos apenas imagens sem rostos identificáveis, e os metadados de localização são removidos antes da publicação.</dd>
       </dl>
     </div>
   </section>
+</div>
 
+<!-- ===== visualizador de fotografias ===== -->
+<div class="visor oculto" id="visor" role="dialog" aria-modal="true" aria-label="Arquivo de fotos">
+  <button class="visor-fechar" id="visor-fechar" type="button" aria-label="Fechar">✕</button>
+  <button class="visor-passo visor-anterior" id="visor-anterior" type="button" aria-label="Foto anterior">‹</button>
+  <figure class="visor-palco">
+    <img id="visor-img" alt="">
+    <figcaption>
+      <span id="visor-legenda"></span>
+      <span class="visor-contagem" id="visor-contagem"></span>
+    </figcaption>
+  </figure>
+  <button class="visor-passo visor-proxima" id="visor-proxima" type="button" aria-label="Próxima foto">›</button>
 </div>
 
 <!-- ===== ficha individual ===== -->
@@ -158,10 +213,19 @@
       <h3>Como citar</h3>
       <p id="rodape-citacao"></p>
     </div>
+    <div>
+      <h3>Apoio</h3>
+      <p class="marca-apubh">
+        <a href="https://apubh.org.br/category/acontece/">
+          <img src="assets/marca/apubh.png" alt="APUBH-UFMG+ — Sindicato dos Professores">
+        </a>
+      </p>
+      <p>Edital APUBH-UFMG+ 2025 — Apoio a Projetos e Ações de Professoras e Professores Filiada(o)s.</p>
+    </div>
   </div>
 </footer>
 
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="assets/app.js?v=12"></script>
+<script src="assets/app.js?v=17"></script>
 </body>
 </html>
