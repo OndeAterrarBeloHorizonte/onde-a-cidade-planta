@@ -1,0 +1,60 @@
+{
+  "type": "FeatureCollection",
+  "name": "iniciativas",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "slug": "cemar",
+        "nome": "CEMAR",
+        "tipo": "Centro de agroecologia",
+        "endereco": "R. Nilo Antônio Gazire, 147 — Estoril",
+        "regional": "Oeste",
+        "precisao": "rua"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.9660177,
+          -19.9615222
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "slug": "comupra-ribeiro-de-abreu",
+        "nome": "Horta Comunitária Ribeiro de Abreu",
+        "tipo": "Horta comunitária",
+        "endereco": "R. Serra dos Órgãos, 335 — Ribeiro de Abreu",
+        "regional": "Nordeste",
+        "precisao": "rua"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.897931,
+          -19.8251256
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "slug": "novo-aarao-reis",
+        "nome": "Horta Familiar Novo Aarão Reis",
+        "tipo": "Horta familiar",
+        "endereco": "R. 50-A, 59 — Novo Aarão Reis",
+        "regional": "Norte",
+        "precisao": "rua"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.9087168,
+          -19.8434598
+        ]
+      }
+    }
+  ]
+}

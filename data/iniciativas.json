@@ -1,0 +1,128 @@
+{
+  "acervo": {
+    "titulo": "Onde a cidade planta",
+    "subtitulo": "Hortas, centros de agroecologia e iniciativas agroalimentares de Belo Horizonte",
+    "atualizado_em": "2026-12-15",
+    "responsavel": "Rede ECOS — FACE/UFMG",
+    "licenca": "CC BY 4.0"
+  },
+  "tipos": [
+    {
+      "id": "centro",
+      "rotulo": "Centro de agroecologia",
+      "cor": 1
+    },
+    {
+      "id": "comunitaria",
+      "rotulo": "Horta comunitária",
+      "cor": 2
+    },
+    {
+      "id": "familiar",
+      "rotulo": "Horta familiar",
+      "cor": 3
+    }
+  ],
+  "eixos": [
+    {
+      "id": "agroecologia",
+      "rotulo": "Agroecologia"
+    },
+    {
+      "id": "seguranca-alimentar",
+      "rotulo": "Segurança alimentar"
+    },
+    {
+      "id": "residuos",
+      "rotulo": "Resíduos orgânicos"
+    },
+    {
+      "id": "educacao",
+      "rotulo": "Educação ambiental"
+    },
+    {
+      "id": "comercializacao",
+      "rotulo": "Comercialização"
+    }
+  ],
+  "regionais": [
+    "Barreiro",
+    "Centro-Sul",
+    "Leste",
+    "Nordeste",
+    "Noroeste",
+    "Norte",
+    "Oeste",
+    "Pampulha",
+    "Venda Nova"
+  ],
+  "iniciativas": [
+    {
+      "slug": "cemar",
+      "nome": "CEMAR",
+      "nome_completo": "Centro Municipal de Agroecologia e Educação Ambiental para Resíduos Orgânicos",
+      "tipo": "centro",
+      "resumo": "",
+      "descricao": "",
+      "endereco": "R. Nilo Antônio Gazire, 147 — Estoril",
+      "cep": "30494-055",
+      "regional": "Oeste",
+      "coordenadas": [
+        -43.9660177,
+        -19.9615222
+      ],
+      "precisao": "rua",
+      "funcionamento": "",
+      "contato": {},
+      "parcerias": [],
+      "fontes": [],
+      "eixos": [
+        "agroecologia",
+        "residuos",
+        "educacao"
+      ]
+    },
+    {
+      "slug": "comupra-ribeiro-de-abreu",
+      "nome": "Horta Comunitária Ribeiro de Abreu",
+      "nome_completo": "Horta Comunitária Ribeiro de Abreu (COMUPRA)",
+      "tipo": "comunitaria",
+      "resumo": "",
+      "descricao": "",
+      "endereco": "R. Serra dos Órgãos, 335 — Ribeiro de Abreu",
+      "cep": "31872-300",
+      "regional": "Nordeste",
+      "coordenadas": [
+        -43.897931,
+        -19.8251256
+      ],
+      "precisao": "rua",
+      "funcionamento": "",
+      "contato": {},
+      "parcerias": [],
+      "fontes": [],
+      "eixos": []
+    },
+    {
+      "slug": "novo-aarao-reis",
+      "nome": "Horta Familiar Novo Aarão Reis",
+      "nome_completo": "",
+      "tipo": "familiar",
+      "resumo": "",
+      "descricao": "",
+      "endereco": "R. 50-A, 59 — Novo Aarão Reis",
+      "cep": "",
+      "regional": "Norte",
+      "coordenadas": [
+        -43.9087168,
+        -19.8434598
+      ],
+      "precisao": "rua",
+      "funcionamento": "",
+      "contato": {},
+      "parcerias": [],
+      "fontes": [],
+      "eixos": []
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onde a cidade planta — hortas e agroecologia em Belo Horizonte</title>
+<meta name="description" content="Acervo aberto das hortas, centros de agroecologia e iniciativas agroalimentares de Belo Horizonte, com mapa e ficha de cada iniciativa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body>
+
+<nav>
+  <div class="envelope">
+    <a class="marca" href="#" style="text-decoration:none">Onde a cidade planta</a>
+    <div class="vinculos">
+      <a href="#acervo">Acervo</a>
+      <a href="#mapa-secao">Mapa</a>
+      <a href="#dados">Dados</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== página inicial ===== -->
+<div id="inicio">
+
+  <header class="abertura">
+    <div class="envelope">
+      <div>
+        <h1 id="titulo-principal">Onde a cidade planta</h1>
+        <p id="subtitulo-principal"></p>
+        <div class="numeros">
+          <div><div class="n" id="n-iniciativas">—</div><div class="r">iniciativas mapeadas</div></div>
+          <div><div class="n" id="n-regionais">—</div><div class="r">regionais alcançadas</div></div>
+          <div><div class="n" id="n-tipos">—</div><div class="r">tipos de iniciativa</div></div>
+        </div>
+      </div>
+      <svg class="silhueta" id="silhueta" viewBox="0 0 400 400" role="img" aria-label="Contorno do município de Belo Horizonte com as iniciativas mapeadas"></svg>
+    </div>
+  </header>
+
+  <section id="acervo">
+    <div class="envelope">
+      <h2>O acervo</h2>
+      <p class="conduz">Cada iniciativa tem uma ficha com endereço, regional, coordenadas e o que se sabe sobre seu funcionamento. O acervo começa pelas hortas e se abre a outras formas de organização agroalimentar da cidade.</p>
+      <div id="lista-acervo"></div>
+    </div>
+  </section>
+
+  <section id="mapa-secao">
+    <div class="envelope">
+      <h2>No território</h2>
+      <p class="conduz">Os filtros se combinam: tipo, eixo temático e regional operam ao mesmo tempo, sobre a busca. O painel ao lado mostra como as iniciativas se distribuem pela cidade — e onde ela ainda não aparece.</p>
+
+      <div class="barra-filtros">
+        <input type="search" id="busca" placeholder="Buscar por nome ou endereço" aria-label="Buscar iniciativa">
+        <div class="grupo-filtro"><span class="rotulo-filtro">Tipo</span><div id="filtros-tipo" class="fichas"></div></div>
+        <div class="grupo-filtro"><span class="rotulo-filtro">Eixo</span><div id="filtros-eixo" class="fichas"></div></div>
+        <div class="grupo-filtro"><span class="rotulo-filtro">Regional</span><div id="filtros-regional" class="fichas"></div></div>
+        <button id="limpar" type="button">Limpar filtros</button>
+      </div>
+
+      <div class="painel-mapa">
+        <div>
+          <div id="mapa"></div>
+          <p class="resultado" id="resultado"></p>
+          <label class="opcao-camada oculto">
+            <input type="checkbox" id="alternar-regionais">
+            Mostrar limites das regionais
+          </label>
+        </div>
+        <div>
+          <div class="distribuicao">
+            <h3>Distribuição pela cidade</h3>
+            <ul id="distribuicao"></ul>
+            <p class="nota" id="nota-vazios"></p>
+          </div>
+          <details class="tabela-dados">
+            <summary>Ver dados em tabela</summary>
+            <table>
+              <thead><tr><th>Iniciativa</th><th>Tipo</th><th>Regional</th></tr></thead>
+              <tbody id="corpo-tabela"></tbody>
+            </table>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="dados">
+    <div class="envelope">
+      <h2>Como este acervo é feito</h2>
+      <p class="conduz">Os registros ficam em um único arquivo aberto, versionado junto com o site. Qualquer pessoa pode baixar a base, conferir de onde veio cada informação e reutilizá-la — é o mesmo arquivo que alimenta o mapa e as fichas, sem banco de dados intermediário.</p>
+      <dl class="ficha" style="padding:0; display:grid; grid-template-columns:auto 1fr; gap:12px 20px; max-width:620px; font-size:15px">
+        <dt>Base</dt><dd><a href="data/iniciativas.json">iniciativas.json</a> — registros completos</dd>
+        <dt>Geometria</dt><dd><a href="data/bh-limite.geojson">bh-limite.geojson</a> — limite municipal, malha do IBGE simplificada</dd>
+        <dt>Precisão</dt><dd>Os pontos estão geocodificados no nível da rua, não do número. O campo <code>precisao</code> de cada registro declara isso.</dd>
+        <dt>Correções</dt><dd id="contato-correcoes">Informações desatualizadas ou ausentes podem ser corrigidas por quem mantém o acervo.</dd>
+      </dl>
+    </div>
+  </section>
+
+</div>
+
+<!-- ===== ficha individual ===== -->
+<div id="ficha" class="ficha oculto"></div>
+
+<footer>
+  <div class="envelope">
+    <div>
+      <h3>O acervo</h3>
+      <p id="rodape-responsavel"></p>
+      <p id="rodape-atualizacao"></p>
+    </div>
+    <div>
+      <h3>Reúso</h3>
+      <p id="rodape-licenca"></p>
+      <p>A base cartográfica vem do OpenStreetMap, via CARTO Basemaps.</p>
+    </div>
+    <div>
+      <h3>Como citar</h3>
+      <p id="rodape-citacao"></p>
+    </div>
+  </div>
+</footer>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
