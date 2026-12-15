@@ -298,3 +298,12 @@ footer code { font-size: 12.5px; background: var(--papel-alto); padding: 1px 5px
   .barra-filtros { gap: 12px; }
   #limpar { margin-left: 0; }
 }
+
+/* A base do OpenStreetMap entra dessaturada, para que a cor na tela
+   continue sendo apenas a dos pontos. */
+.leaflet-tile-pane { filter: grayscale(1) contrast(0.86) brightness(1.06); opacity: 0.6; }
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-tema="claro"])) .leaflet-tile-pane {
+    filter: grayscale(1) invert(1) contrast(0.8) brightness(0.9); opacity: 0.45;
+  }
+}

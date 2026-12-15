@@ -117,8 +117,9 @@ function montarAcervo() {
 function montarMapa() {
   mapa = L.map('mapa', { scrollWheelZoom: false });
   L.control.scale({ imperial: false }).addTo(mapa);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-    attribution: '&copy; OpenStreetMap &copy; CARTO', maxZoom: 19, opacity: 0.82
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; colaboradores do <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    maxZoom: 19
   }).addTo(mapa);
 
   const contorno = L.geoJSON(LIMITE, {
@@ -334,8 +335,7 @@ function montarFicha(i) {
     zoomControl: false, scrollWheelZoom: false, dragging: false,
     doubleClickZoom: false, attributionControl: false
   }).setView([lat, lon], 15);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
-    { maxZoom: 19, opacity: 0.82 }).addTo(mini);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(mini);
   L.circleMarker([lat, lon], {
     radius: 9, color: css('--papel'), weight: 3, fillColor: tipo.hex, fillOpacity: 1
   }).addTo(mini);
