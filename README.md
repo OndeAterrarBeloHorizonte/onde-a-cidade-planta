@@ -108,7 +108,8 @@ a uma cor:
 { "id": "feira", "rotulo": "Feira agroecológica", "cor": 2 }
 ```
 
-O campo `cor` é o número do slot na paleta — 1, 2 ou 3. **A paleta distingue
+O campo `cor` é o número do slot na paleta — 1 (verde), 2 (magenta) ou
+3 (azul). **A paleta distingue
 com segurança até três tipos simultâneos**, inclusive para quem tem daltonismo:
 foi validada para separação em protanopia, deuteranopia e tritanopia. Um quarto
 tipo passa a repetir cor e a leitura do mapa se perde. Quando o acervo exigir

@@ -10,17 +10,17 @@
     {
       "id": "centro",
       "rotulo": "Centro de agroecologia",
-      "cor": 1
+      "cor": 3
     },
     {
       "id": "comunitaria",
       "rotulo": "Horta comunitária",
-      "cor": 2
+      "cor": 1
     },
     {
       "id": "familiar",
       "rotulo": "Horta familiar",
-      "cor": 3
+      "cor": 2
     }
   ],
   "eixos": [
