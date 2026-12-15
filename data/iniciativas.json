@@ -59,8 +59,8 @@
   "iniciativas": [
     {
       "slug": "cemar",
-      "nome": "CEMAR",
-      "nome_completo": "Centro Municipal de Agroecologia e Educação Ambiental para Resíduos Orgânicos",
+      "nome": "Centro Municipal de Agroecologia e Educação Ambiental para Resíduos Orgânicos (CEMAR)",
+      "nome_completo": "",
       "tipo": "centro",
       "resumo": "Equipamento público nascido em 2019 sobre uma antiga estação de entulho, no Estoril, manejado pelo Coletivo Arandu.",
       "descricao": "Até o início da década de 2010 o terreno era uma estação de entulho da construção civil. A desocupação veio da pressão da associação de moradores; imagens aéreas reunidas pelo próprio coletivo mostram a transformação em três tempos — entulho em 2013, os primeiros plantios de árvores em 2015, o centro consolidado em 2026. Pesa sobre a área uma condição ambiental particular: ali passa o Córrego Cercadinho, descrito pelos interlocutores como o único curso d'água da cidade sem desvio de leito, o que torna o entorno área de proteção ambiental.\nEm 2019 a Prefeitura convocou a comunidade para decidir o que existiria no lugar. A Portaria Conjunta 005/2019, de 31 de outubro, criou o CEMAR — data que o coletivo adota como aniversário. A gestão é compartilhada entre a Secretaria Municipal de Limpeza Urbana, a Secretaria de Segurança Alimentar e Nutricional, a Secretaria de Meio Ambiente e o coletivo de moradores, responsável pelo manejo.\nA trajetória foi desenhada pelas próprias participantes em uma oficina de memória, na forma de um rio e seus afluentes: sistema agroflorestal em dezembro de 2019, minhocário em 2020, compostagem comunitária em palete em 2021, horta comunitária em agosto de 2022, espaço de plantas medicinais Arandu Jaci, meliponário em março de 2024, jardim sensorial em dezembro de 2024, quinto lugar no prêmio nacional de agricultura urbana do MDS em maio de 2025, acordo de convivência do coletivo em dezembro de 2025 e a primeira feira de economia solidária em fevereiro de 2026.\nNa mesma oficina, pedidas a resumir em poucas palavras o que o lugar significa, as participantes escreveram refúgio, amizade, sustentabilidade, resistência. As crianças são presença cotidiana: uma delas frequenta o espaço desde os dois anos de idade.\nO coletivo convive com dificuldades que ele mesmo nomeia: o trabalho é inteiramente voluntário, o que fragiliza o engajamento; a ausência de personalidade jurídica impede o acesso a editais de financiamento; e paira sobre a área a pressão da especulação imobiliária.",
@@ -119,7 +119,8 @@
           "legenda": "Peças de crochê expostas na feira de economia solidária.",
           "credito": "Acervo Rede ECOS"
         }
-      ]
+      ],
+      "nome_curto": "CEMAR"
     },
     {
       "slug": "comupra-ribeiro-de-abreu",

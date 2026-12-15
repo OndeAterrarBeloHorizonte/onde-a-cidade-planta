@@ -226,18 +226,18 @@ function desenharPontos(lista) {
       fillColor: TIPOS[i.tipo].hex, fillOpacity: 1
     })
       .bindPopup(
-        '<div class="pop-nome">' + i.nome + '</div>' +
+        '<div class="pop-nome">' + (i.nome_curto || i.nome) + '</div>' +
         '<div>' + TIPOS[i.tipo].rotulo + ' · Regional ' + i.regional + '</div>' +
         '<div style="margin-top:8px"><a href="#/iniciativa/' + i.slug + '">Ver ficha</a></div>'
       )
-      .bindTooltip(i.nome, { direction: 'top', offset: [0, -9] })
+      .bindTooltip(i.nome_curto || i.nome, { direction: 'top', offset: [0, -9] })
       .addTo(camadaPontos);
   });
 }
 
 function montarTabela(lista) {
   document.getElementById('corpo-tabela').innerHTML = lista.map(i =>
-    '<tr><td>' + i.nome + '</td><td>' + TIPOS[i.tipo].rotulo + '</td><td>' + i.regional + '</td></tr>'
+    '<tr><td>' + (i.nome_curto || i.nome) + '</td><td>' + TIPOS[i.tipo].rotulo + '</td><td>' + i.regional + '</td></tr>'
   ).join('') || '<tr><td colspan="3">—</td></tr>';
 }
 
