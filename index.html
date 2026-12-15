@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400&display=swap">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="assets/estilo.css?v=17">
+<link rel="stylesheet" href="assets/estilo.css?v=18">
 </head>
 <body>
 
@@ -20,6 +20,7 @@
       <a href="#/sobre" data-aba="sobre">Sobre nós</a>
       <a href="#/hortas" data-aba="hortas">Hortas urbanas</a>
       <a href="#/bh" data-aba="bh">Belo Horizonte</a>
+      <a href="#/equipe" data-aba="equipe">Equipe</a>
       <a href="#/contato" data-aba="contato">Contato</a>
     </div>
   </div>
@@ -63,13 +64,13 @@
           <ul id="distribuicao"></ul>
           <p class="nota" id="nota-vazios"></p>
         </div>
-        <details class="tabela-dados">
-          <summary>Ver dados em tabela</summary>
+        <div class="tabela-dados">
+          <h3>Iniciativas listadas</h3>
           <table>
             <thead><tr><th>Iniciativa</th><th>Tipo</th><th>Regional</th></tr></thead>
             <tbody id="corpo-tabela"></tbody>
           </table>
-        </details>
+        </div>
       </div>
     </div>
   </header>
@@ -124,6 +125,33 @@
         não está fechado: os 35 lugares mapeados são o horizonte, e as fichas publicadas aqui são
         o começo.</p>
       </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== Equipe ===== -->
+<div class="painel oculto" id="painel-equipe">
+  <section>
+    <div class="envelope">
+      <h2>Equipe</h2>
+      <p class="conduz">O projeto é conduzido por uma equipe interdisciplinar da UFMG, que reúne docência, doutorado e mestrado. Esta página lista quem está à frente do acervo neste momento; a equipe completa do projeto de extensão é maior e aparece no relatório final.</p>
+      <ul class="equipe">
+        <li>
+          <h3>Valderí de Castro Alcântara</h3>
+          <p class="papel">Coordenação</p>
+          <p>Professor do Departamento de Ciências Administrativas da FACE/UFMG e do Centro de Pós-Graduação e Pesquisas em Administração (CEPEAD). Coordena a Rede ECOS.</p>
+        </li>
+        <li>
+          <h3>Vitor Carvalho Gomes</h3>
+          <p class="papel">Bolsista de doutorado</p>
+          <p>Doutorando em Administração no CEPEAD/UFMG. Responsável por boa parte dos diários de campo que sustentam as fichas.</p>
+        </li>
+        <li>
+          <h3>Lívia Guimarães Fontes</h3>
+          <p class="papel">Pesquisadora voluntária</p>
+          <p>Mestranda em Administração no CEPEAD/UFMG. Assina os relatórios de campo do CEMAR, da COMUPRA e do Novo Aarão Reis.</p>
+        </li>
+      </ul>
     </div>
   </section>
 </div>
@@ -226,6 +254,6 @@
 </footer>
 
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="assets/app.js?v=17"></script>
+<script src="assets/app.js?v=18"></script>
 </body>
 </html>

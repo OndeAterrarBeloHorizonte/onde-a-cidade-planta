@@ -243,7 +243,7 @@ function montarDistribuicao(lista) {
 
 /* ---------- ficha ---------- */
 
-const ABAS = ['bh', 'hortas', 'sobre', 'contato', 'dados'];
+const ABAS = ['bh', 'hortas', 'sobre', 'equipe', 'contato', 'dados'];
 const ABA_PADRAO = 'bh';
 
 function mostrarAba(aba) {

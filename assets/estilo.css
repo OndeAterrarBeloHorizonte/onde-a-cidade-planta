@@ -220,8 +220,11 @@ section .conduz { color: var(--tinta-fraca); max-width: 62ch; margin: 0 0 40px; 
 .leaflet-popup-content .pop-nome { font-family: "Archivo", sans-serif; font-weight: 600; margin-bottom: 2px; }
 .leaflet-popup-content a { color: inherit; }
 
-details.tabela-dados { margin-top: 26px; }
-details.tabela-dados summary { cursor: pointer; font-size: 14px; color: var(--tinta-fraca); }
+.tabela-dados { margin-top: 2px; }
+.tabela-dados h3 {
+  font-family: "Archivo", sans-serif; font-size: 14px; font-weight: 600;
+  color: var(--tinta-fraca); margin: 0 0 4px;
+}
 table { border-collapse: collapse; width: 100%; font-size: 14px; margin-top: 14px; }
 th, td { text-align: left; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--linha); vertical-align: top; }
 th { font-family: "Archivo", sans-serif; font-weight: 600; color: var(--tinta-fraca); }
@@ -552,3 +555,18 @@ footer::before {
   .visor-anterior { grid-column: 1; justify-self: start; }
   .visor-proxima { grid-column: 2; justify-self: end; }
 }
+
+/* ---------- equipe ---------- */
+
+.equipe { list-style: none; margin: 0; padding: 0; max-width: 760px; }
+.equipe li { padding: 24px 0; border-top: 1px solid var(--linha); }
+.equipe li:first-child { border-top: 0; padding-top: 4px; }
+.equipe h3 {
+  font-family: "Archivo", sans-serif; font-stretch: 112%;
+  font-size: 21px; font-weight: 600; letter-spacing: -0.015em; margin: 0 0 2px;
+}
+.equipe .papel {
+  font-family: "Archivo", sans-serif; font-size: 13px;
+  color: var(--verde-fundo); margin: 0 0 10px;
+}
+.equipe p { margin: 0; max-width: 62ch; }

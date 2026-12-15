@@ -21,7 +21,7 @@ interessa num acervo em construção.
 
 O site tem quatro abas, servidas pelo mesmo arquivo `index.html` e trocadas
 pelo endereço: `#/bh` (mapa, abertura padrão), `#/hortas` (o acervo),
-`#/sobre` (origem no projeto de extensão) e `#/contato`. A página de dados
+`#/sobre` (origem no projeto de extensão), `#/equipe` e `#/contato`. A página de dados
 fica em `#/dados`, e cada ficha em `#/iniciativa/<slug>` — endereços estáveis,
 que podem ser enviados a alguém.
 
