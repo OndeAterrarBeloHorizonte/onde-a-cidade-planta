@@ -570,3 +570,21 @@ footer::before {
   color: var(--verde-fundo); margin: 0 0 10px;
 }
 .equipe p { margin: 0; max-width: 62ch; }
+
+/* ---------- retrato da equipe ---------- */
+
+.topo-equipe {
+  display: grid; grid-template-columns: 340px 1fr;
+  gap: 40px; align-items: start; margin-bottom: 36px;
+}
+.topo-equipe .conduz { margin: 0; }
+.retrato-equipe { margin: 0; }
+.retrato-equipe img { width: 100%; height: auto; display: block; }
+.retrato-equipe figcaption {
+  font-size: 13px; color: var(--tinta-fraca); margin-top: 8px;
+}
+
+@media (max-width: 760px) {
+  .topo-equipe { grid-template-columns: 1fr; gap: 22px; margin-bottom: 28px; }
+  .retrato-equipe { max-width: 320px; }
+}
