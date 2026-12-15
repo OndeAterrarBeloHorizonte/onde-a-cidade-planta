@@ -353,7 +353,8 @@ function montarFicha(i) {
 
 function montarRodape() {
   const data = new Date(ACERVO.atualizado_em);
-  document.getElementById('rodape-responsavel').textContent = 'Mantido por ' + ACERVO.responsavel + '.';
+  document.getElementById('rodape-responsavel').textContent =
+    'Núcleo de Estudos em Composições Organizacionais e Socioambientais, FACE/UFMG.';
   document.getElementById('rodape-atualizacao').textContent = 'Última atualização: ' +
     data.toLocaleDateString('pt-BR', { timeZone: 'UTC', day: '2-digit', month: 'long', year: 'numeric' }) + '.';
   document.getElementById('rodape-licenca').textContent =
