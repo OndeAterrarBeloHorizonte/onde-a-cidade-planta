@@ -571,8 +571,6 @@ footer::before {
 }
 .equipe p { margin: 0; max-width: 62ch; }
 
-}
-
 /* ---------- dicionário de conceitos ---------- */
 
 .verbete { padding: 30px 0; border-top: 1px solid var(--linha); max-width: 68ch; }
