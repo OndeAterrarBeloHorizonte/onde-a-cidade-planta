@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Onde a cidade planta — hortas e agroecologia em Belo Horizonte</title>
+<title>Projeto “Onde a Cidade Planta” — hortas e agroecologia em Belo Horizonte</title>
 <meta name="description" content="Acervo aberto das hortas, centros de agroecologia e iniciativas agroalimentares de Belo Horizonte, com mapa e ficha de cada iniciativa.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400&display=swap">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="assets/estilo.css?v=7">
+<link rel="stylesheet" href="assets/estilo.css?v=12">
 </head>
 <body>
 
 <nav>
   <div class="envelope">
-    <a class="marca" href="#" style="text-decoration:none">Onde a cidade planta</a>
+    <a class="marca" href="#"><span class="prefixo">Projeto</span> <span class="nome-marca">“Onde a Cidade Planta”</span></a>
     <div class="vinculos">
       <a href="#acervo">Acervo</a>
-      <a href="#mapa-secao">Mapa</a>
+      <a href="#origem">O projeto</a>
       <a href="#dados">Dados</a>
     </div>
   </div>
@@ -29,16 +29,48 @@
 
   <header class="abertura">
     <div class="envelope">
-      <div>
-        <h1 id="titulo-principal">Onde a cidade planta</h1>
-        <p id="subtitulo-principal"></p>
-        <div class="numeros">
-          <div><div class="n" id="n-iniciativas">—</div><div class="r">iniciativas mapeadas</div></div>
-          <div><div class="n" id="n-regionais">—</div><div class="r">regionais alcançadas</div></div>
-          <div><div class="n" id="n-tipos">—</div><div class="r">tipos de iniciativa</div></div>
+      <div class="grade-abertura">
+        <div class="texto-abertura">
+          <h1 id="titulo-principal"></h1>
+          <p id="subtitulo-principal"></p>
+          <div class="numeros">
+            <div><div class="n" id="n-iniciativas">—</div><div class="r">iniciativas mapeadas</div></div>
+            <div><div class="n" id="n-regionais">—</div><div class="r">regionais alcançadas</div></div>
+            <div><div class="n" id="n-tipos">—</div><div class="r">tipos de iniciativa</div></div>
+          </div>
+        </div>
+        <div class="moldura-mapa">
+          <div id="mapa"></div>
+          <p class="resultado" id="resultado"></p>
+          <label class="opcao-camada oculto">
+            <input type="checkbox" id="alternar-regionais">
+            Mostrar limites das regionais
+          </label>
         </div>
       </div>
-      <svg class="silhueta" id="silhueta" viewBox="0 0 400 400" role="img" aria-label="Contorno do município de Belo Horizonte com as iniciativas mapeadas"></svg>
+
+      <div class="barra-filtros">
+        <input type="search" id="busca" placeholder="Buscar por nome ou endereço" aria-label="Buscar iniciativa">
+        <div class="grupo-filtro"><span class="rotulo-filtro">Tipo</span><div id="filtros-tipo" class="fichas"></div></div>
+        <div class="grupo-filtro"><span class="rotulo-filtro">Eixo</span><div id="filtros-eixo" class="fichas"></div></div>
+        <div class="grupo-filtro"><span class="rotulo-filtro">Regional</span><div id="filtros-regional" class="fichas"></div></div>
+        <button id="limpar" type="button">Limpar filtros</button>
+      </div>
+
+      <div class="painel-territorio">
+        <div class="distribuicao">
+          <h3>Distribuição pela cidade</h3>
+          <ul id="distribuicao"></ul>
+          <p class="nota" id="nota-vazios"></p>
+        </div>
+        <details class="tabela-dados">
+          <summary>Ver dados em tabela</summary>
+          <table>
+            <thead><tr><th>Iniciativa</th><th>Tipo</th><th>Regional</th></tr></thead>
+            <tbody id="corpo-tabela"></tbody>
+          </table>
+        </details>
+      </div>
     </div>
   </header>
 
@@ -50,42 +82,41 @@
     </div>
   </section>
 
-  <section id="mapa-secao">
+  <section id="origem">
     <div class="envelope">
-      <h2>No território</h2>
-      <p class="conduz">Os filtros se combinam: tipo, eixo temático e regional operam ao mesmo tempo, sobre a busca. O painel ao lado mostra como as iniciativas se distribuem pela cidade — e onde ela ainda não aparece.</p>
+      <h2>De onde vem este acervo</h2>
+      <div class="texto-longo">
+        <p>Esta plataforma é o Mapa Digital dos Lugares de Aterragem, previsto desde o início
+        no projeto de extensão <strong>Onde aterrar em Belo Horizonte: cartografando lugares de
+        aterragem e experiências de convivência no Antropoceno</strong>, coordenado pelo professor
+        Valderí de Castro Alcântara na Faculdade de Ciências Econômicas da UFMG e vinculado à
+        Rede ECOS.</p>
 
-      <div class="barra-filtros">
-        <input type="search" id="busca" placeholder="Buscar por nome ou endereço" aria-label="Buscar iniciativa">
-        <div class="grupo-filtro"><span class="rotulo-filtro">Tipo</span><div id="filtros-tipo" class="fichas"></div></div>
-        <div class="grupo-filtro"><span class="rotulo-filtro">Eixo</span><div id="filtros-eixo" class="fichas"></div></div>
-        <div class="grupo-filtro"><span class="rotulo-filtro">Regional</span><div id="filtros-regional" class="fichas"></div></div>
-        <button id="limpar" type="button">Limpar filtros</button>
-      </div>
+        <p>O projeto parte de uma pergunta de Bruno Latour: diante da crise ambiental, enquanto
+        alguns procuram fugir da Terra, a urgência de nosso tempo está em encontrar onde aterrar —
+        reconectar-se aos territórios e às relações que sustentam a vida comum. Traduzida para
+        Belo Horizonte, a pergunta virou outra: como e onde, nesta cidade, se constituem lugares
+        que promovem cuidado, resistência e regeneração socioecológica?</p>
 
-      <div class="painel-mapa">
-        <div>
-          <div id="mapa"></div>
-          <p class="resultado" id="resultado"></p>
-          <label class="opcao-camada oculto">
-            <input type="checkbox" id="alternar-regionais">
-            Mostrar limites das regionais
-          </label>
-        </div>
-        <div>
-          <div class="distribuicao">
-            <h3>Distribuição pela cidade</h3>
-            <ul id="distribuicao"></ul>
-            <p class="nota" id="nota-vazios"></p>
-          </div>
-          <details class="tabela-dados">
-            <summary>Ver dados em tabela</summary>
-            <table>
-              <thead><tr><th>Iniciativa</th><th>Tipo</th><th>Regional</th></tr></thead>
-              <tbody id="corpo-tabela"></tbody>
-            </table>
-          </details>
-        </div>
+        <p>A resposta foi buscada em campo, não em gabinete. A equipe começou lendo e discutindo
+        coletivamente o livro de Latour, depois identificou de forma participativa os lugares a
+        visitar, e então foi até eles — com cartografia social e etnofotografia como instrumentos,
+        tratando comunidades e coletivos como coprodutores de conhecimento, e não como destinatários
+        de uma extensão que transfere saber de cima para baixo. O levantamento chegou a
+        <strong>35 lugares de aterragem</strong> mapeados em Belo Horizonte, muito acima da meta
+        inicial de cinco a oito.</p>
+
+        <p>Quatro deles foram vivenciados em campo, com diários, cartografias afetivas e registro
+        fotográfico: o Parque Estadual da Baleia, o CEMAR, no Estoril, a Horta Familiar do Novo
+        Aarão Reis, na bacia do Ribeirão do Onça, e o Acampamento José Nunes, do MST, em Mateus
+        Leme. É esse acervo — reunido entre junho e setembro de 2026 por uma equipe que começou
+        com sete pessoas e terminou com quatorze, de Administração, Psicologia, Ciências Sociais
+        e Antropologia — que alimenta as fichas deste site.</p>
+
+        <p>Financiado pelo Edital APUBH-UFMG+ 01/2025, no eixo Ciência Cidadã, o projeto está
+        registrado no SIEX sob o nº 405599 e segue vigente até dezembro de 2027. O acervo, portanto,
+        não está fechado: os 35 lugares mapeados são o horizonte, e as fichas publicadas aqui são
+        o começo.</p>
       </div>
     </div>
   </section>
@@ -131,6 +162,6 @@
 </footer>
 
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="assets/app.js?v=7"></script>
+<script src="assets/app.js?v=12"></script>
 </body>
 </html>

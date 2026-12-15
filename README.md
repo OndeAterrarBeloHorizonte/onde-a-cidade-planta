@@ -1,13 +1,19 @@
-# Onde a cidade planta
+# Projeto “Onde a Cidade Planta”
 
 Acervo aberto das hortas, centros de agroecologia e iniciativas agroalimentares
 de Belo Horizonte: mapa, ficha por iniciativa e dados para download.
 
+É o Mapa Digital dos Lugares de Aterragem previsto no projeto de extensão
+*Onde aterrar em Belo Horizonte* (Edital APUBH-UFMG+ 01/2025, eixo Ciência
+Cidadã; SIEX nº 405599), coordenado pelo Prof. Valderí de Castro Alcântara na
+FACE/UFMG e vinculado à Rede ECOS.
+
 Site estático — sem banco de dados, sem servidor, sem etapa de build. Tudo o
 que aparece na tela vem de um único arquivo, `data/iniciativas.json`.
 
-O mapa filtra por tipo, eixo temático e regional, combinados, e tem busca por
-nome ou endereço. Ao lado dele, um painel mostra a distribuição pelas nove
+O mapa interativo abre o site e filtra por tipo, eixo temático e regional,
+combinados, com busca por nome ou endereço. No celular ele começa travado: um
+toque o libera, para que a rolagem da página não fique presa dentro do mapa. Ao lado dele, um painel mostra a distribuição pelas nove
 regionais — inclusive as que ainda não têm registro, que é o que normalmente
 interessa num acervo em construção.
 

@@ -31,27 +31,6 @@ Promise.all([
   rotear();
 });
 
-/* ---------- projeção simples para os contornos em SVG ---------- */
-
-function anelExterno(geometria) {
-  return geometria.type === 'Polygon'
-    ? geometria.coordinates[0]
-    : geometria.coordinates.reduce((a, b) => (b[0].length > a.length ? b[0] : a), []);
-}
-
-function projetor(anel, lado, margem) {
-  const lats = anel.map(p => p[1]), lons = anel.map(p => p[0]);
-  const k = Math.cos(((Math.min(...lats) + Math.max(...lats)) / 2) * Math.PI / 180);
-  const x0 = Math.min(...lons) * k, x1 = Math.max(...lons) * k;
-  const y0 = Math.min(...lats), y1 = Math.max(...lats);
-  const escala = Math.min((lado - 2 * margem) / (x1 - x0), (lado - 2 * margem) / (y1 - y0));
-  const dx = (lado - (x1 - x0) * escala) / 2, dy = (lado - (y1 - y0) * escala) / 2;
-  return ([lon, lat]) => [(lon * k - x0) * escala + dx, lado - ((lat - y0) * escala + dy)];
-}
-
-const caminho = (anel, proj) =>
-  anel.map((p, i) => (i ? 'L' : 'M') + proj(p).map(n => n.toFixed(1)).join(' ')).join(' ') + ' Z';
-
 /* ---------- abertura ---------- */
 
 function montarAbertura() {
@@ -61,27 +40,6 @@ function montarAbertura() {
   document.getElementById('n-regionais').textContent =
     new Set(INICIATIVAS.map(i => i.regional).filter(Boolean)).size;
   document.getElementById('n-tipos').textContent = new Set(INICIATIVAS.map(i => i.tipo)).size;
-
-  const anel = anelExterno(LIMITE.features[0].geometry);
-  const proj = projetor(anel, 400, 14);
-  const d = caminho(anel, proj);
-  const svg = document.getElementById('silhueta');
-
-  const perimetro = anel.reduce((soma, p, i) => {
-    if (!i) return 0;
-    const a = proj(anel[i - 1]), b = proj(p);
-    return soma + Math.hypot(b[0] - a[0], b[1] - a[1]);
-  }, 0);
-  svg.style.setProperty('--perimetro', Math.ceil(perimetro + 20));
-
-  svg.innerHTML =
-    '<path class="preenchimento" d="' + d + '"></path>' +
-    '<path class="contorno" d="' + d + '"></path>' +
-    INICIATIVAS.map(i => {
-      const [x, y] = proj(i.coordenadas);
-      return '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="7" fill="' +
-             TIPOS[i.tipo].hex + '"></circle>';
-    }).join('');
 }
 
 /* ---------- acervo (sempre completo: a entrada é pela iniciativa) ---------- */
@@ -111,7 +69,13 @@ function montarAcervo() {
 /* ---------- mapa ---------- */
 
 function montarMapa() {
-  mapa = L.map('mapa', { scrollWheelZoom: false });
+  const noToque = L.Browser.mobile;
+  mapa = L.map('mapa', {
+    scrollWheelZoom: false,
+    dragging: !noToque,
+    tap: false
+  });
+  if (noToque) ativacaoSobToque();
   L.control.scale({ imperial: false }).addTo(mapa);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '&copy; colaboradores do <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
@@ -144,6 +108,20 @@ function montarMapa() {
       });
     })
     .catch(() => {});
+}
+
+/* No celular, o mapa começa travado: um toque o libera, e a página
+   continua rolando normalmente até lá. */
+function ativacaoSobToque() {
+  const botao = document.createElement('button');
+  botao.type = 'button';
+  botao.className = 'ativar-mapa';
+  botao.innerHTML = '<span>Toque para explorar o mapa</span>';
+  botao.addEventListener('click', () => {
+    mapa.dragging.enable();
+    botao.remove();
+  });
+  document.querySelector('.moldura-mapa').appendChild(botao);
 }
 
 /* ---------- filtros ---------- */

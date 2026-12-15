@@ -1,6 +1,6 @@
 {
   "acervo": {
-    "titulo": "Onde a cidade planta",
+    "titulo": "Projeto “Onde a Cidade Planta”",
     "subtitulo": "Hortas, centros de agroecologia e iniciativas agroalimentares de Belo Horizonte",
     "atualizado_em": "2026-12-15",
     "responsavel": "Rede ECOS — FACE/UFMG",
@@ -118,6 +118,21 @@
           "arquivo": "cemar-3.jpg",
           "legenda": "Peças de crochê expostas na feira de economia solidária.",
           "credito": "Acervo Rede ECOS"
+        },
+        {
+          "arquivo": "cemar-4.jpg",
+          "legenda": "Placa no alambrado da horta: “Gentileza gera gentileza”.",
+          "credito": "Acervo Rede ECOS"
+        },
+        {
+          "arquivo": "cemar-5.jpg",
+          "legenda": "Cartaz do ciclo que dá nome ao centro: alimentar, separar, compostar, cultivar.",
+          "credito": "Acervo Rede ECOS"
+        },
+        {
+          "arquivo": "cemar-6.jpg",
+          "legenda": "Joias bordadas à mão, expostas na feira do coletivo.",
+          "credito": "Acervo Rede ECOS"
         }
       ],
       "nome_curto": "CEMAR"
@@ -172,6 +187,16 @@
         {
           "arquivo": "comupra-3.jpg",
           "legenda": "Exposição sobre a história da comunidade, montada em caixas.",
+          "credito": "Acervo Rede ECOS"
+        },
+        {
+          "arquivo": "comupra-4.jpg",
+          "legenda": "Detalhe do painel comunitário: “Viver com o rio vivendo”.",
+          "credito": "Acervo Rede ECOS"
+        },
+        {
+          "arquivo": "comupra-5.jpg",
+          "legenda": "Maquete do território feita por crianças de uma escola da região.",
           "credito": "Acervo Rede ECOS"
         }
       ]
