@@ -87,27 +87,23 @@ function montarAbertura() {
 /* ---------- acervo (sempre completo: a entrada é pela iniciativa) ---------- */
 
 function montarAcervo() {
-  const anel = anelExterno(LIMITE.features[0].geometry);
-  const proj = projetor(anel, 160, 10);
-  const d = caminho(anel, proj);
-
   document.getElementById('lista-acervo').innerHTML = INICIATIVAS.map(i => {
-    const [x, y] = proj(i.coordenadas);
     const tipo = TIPOS[i.tipo];
+    const capa = (i.imagens || [])[0];
     return '<a class="entrada" href="#/iniciativa/' + i.slug + '">' +
-      '<svg class="localizador" viewBox="0 0 160 160" aria-hidden="true">' +
-        '<path d="' + d + '"></path>' +
-        '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="6" fill="' + tipo.hex +
-        '" stroke="' + css('--papel') + '" stroke-width="2"></circle>' +
-      '</svg>' +
-      '<div>' +
-        '<h3 class="nome">' + i.nome + '</h3>' +
+      '<div class="capa">' +
+        (capa
+          ? '<img src="assets/fotos/mini/' + capa.arquivo + '" alt="' + capa.legenda + '" loading="lazy">'
+          : '<span class="capa-vazia" aria-hidden="true"></span>') +
+      '</div>' +
+      '<div class="entrada-texto">' +
         '<p class="lugar"><span class="marcador" style="--cor:' + tipo.hex + '">' + tipo.rotulo +
-          '</span> &nbsp;·&nbsp; ' + i.endereco + '</p>' +
+          '</span><span class="regional-tag">Regional ' + i.regional + '</span></p>' +
+        '<h3 class="nome">' + i.nome + '</h3>' +
         '<p class="resumo' + (i.resumo ? '' : ' vazio') + '">' +
           (i.resumo || 'Ficha em aberto — faltam descrição e funcionamento.') + '</p>' +
+        '<p class="endereco-entrada">' + i.endereco + '</p>' +
       '</div>' +
-      '<div class="seta">Ver ficha</div>' +
     '</a>';
   }).join('');
 }
@@ -295,6 +291,8 @@ function montarFicha(i) {
   const contatos = Object.entries(i.contato || {})
     .map(([k, v]) => '<a href="' + (k === 'email' ? 'mailto:' + v : v) + '">' + v + '</a>').join('<br>');
   const eixos = (i.eixos || []).map(e => (EIXOS[e] || {}).rotulo || e).join(', ');
+  const galeria = (i.imagens || []).slice(1);
+  const capa = (i.imagens || [])[0];
 
   document.getElementById('ficha').innerHTML =
     '<div class="envelope">' +
@@ -308,14 +306,23 @@ function montarFicha(i) {
             ? '<p>' + i.descricao.split('\n').join('</p><p>') + '</p>'
             : '<p class="pendente">A descrição desta iniciativa ainda não foi escrita. ' +
               'O que se sabe até aqui está nos dados ao lado.</p>') +
+          (galeria.length
+            ? '<div class="galeria">' + galeria.map(g =>
+                '<figure><img src="assets/fotos/' + g.arquivo + '" alt="' + g.legenda +
+                '" loading="lazy"><figcaption>' + g.legenda + '</figcaption></figure>').join('') +
+              '</div>'
+            : '') +
           (i.parcerias && i.parcerias.length
             ? '<h3 class="sub-ficha">Parcerias</h3><p>' + i.parcerias.join(', ') + '</p>' : '') +
           (i.fontes && i.fontes.length
             ? '<h3 class="sub-ficha">Fontes</h3><ul>' +
-              i.fontes.map(f => '<li><a href="' + f.url + '">' + f.titulo + '</a></li>').join('') + '</ul>'
+              i.fontes.map(f => '<li>' + (f.url ? '<a href="' + f.url + '">' + f.titulo + '</a>' : f.titulo) + '</li>').join('') + '</ul>'
             : '') +
         '</div>' +
         '<div>' +
+          (capa ? '<figure class="abre-ficha">' +
+              '<img src="assets/fotos/' + capa.arquivo + '" alt="' + capa.legenda + '">' +
+              '<figcaption>' + capa.legenda + '</figcaption></figure>' : '') +
           '<div class="mini" id="mini-mapa"></div>' +
           '<dl>' +
             linhaDado('Endereço', i.endereco) +
@@ -326,6 +333,7 @@ function montarFicha(i) {
             linhaDado('Contato', contatos) +
             linhaDado('Coordenadas', lat.toFixed(5) + ', ' + lon.toFixed(5)) +
             linhaDado('Precisão', i.precisao === 'rua' ? 'nível da rua, não do número' : i.precisao) +
+            linhaDado('Fotografias', (i.imagens || []).length ? i.imagens[0].credito : '') +
           '</dl>' +
         '</div>' +
       '</div>' +

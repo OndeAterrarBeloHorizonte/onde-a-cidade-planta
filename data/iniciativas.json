@@ -8,11 +8,6 @@
   },
   "tipos": [
     {
-      "id": "centro",
-      "rotulo": "Centro de agroecologia",
-      "cor": 3
-    },
-    {
       "id": "comunitaria",
       "rotulo": "Horta comunitária",
       "cor": 1
@@ -21,6 +16,11 @@
       "id": "familiar",
       "rotulo": "Horta familiar",
       "cor": 2
+    },
+    {
+      "id": "centro",
+      "rotulo": "Centro de agroecologia",
+      "cor": 3
     }
   ],
   "eixos": [
@@ -62,8 +62,8 @@
       "nome": "CEMAR",
       "nome_completo": "Centro Municipal de Agroecologia e Educação Ambiental para Resíduos Orgânicos",
       "tipo": "centro",
-      "resumo": "",
-      "descricao": "",
+      "resumo": "Equipamento público nascido em 2019 sobre uma antiga estação de entulho, no Estoril, manejado pelo Coletivo Arandu.",
+      "descricao": "Até o início da década de 2010 o terreno era uma estação de entulho da construção civil. A desocupação veio da pressão da associação de moradores; imagens aéreas reunidas pelo próprio coletivo mostram a transformação em três tempos — entulho em 2013, os primeiros plantios de árvores em 2015, o centro consolidado em 2026. Pesa sobre a área uma condição ambiental particular: ali passa o Córrego Cercadinho, descrito pelos interlocutores como o único curso d'água da cidade sem desvio de leito, o que torna o entorno área de proteção ambiental.\nEm 2019 a Prefeitura convocou a comunidade para decidir o que existiria no lugar. A Portaria Conjunta 005/2019, de 31 de outubro, criou o CEMAR — data que o coletivo adota como aniversário. A gestão é compartilhada entre a Secretaria Municipal de Limpeza Urbana, a Secretaria de Segurança Alimentar e Nutricional, a Secretaria de Meio Ambiente e o coletivo de moradores, responsável pelo manejo.\nA trajetória foi desenhada pelas próprias participantes em uma oficina de memória, na forma de um rio e seus afluentes: sistema agroflorestal em dezembro de 2019, minhocário em 2020, compostagem comunitária em palete em 2021, horta comunitária em agosto de 2022, espaço de plantas medicinais Arandu Jaci, meliponário em março de 2024, jardim sensorial em dezembro de 2024, quinto lugar no prêmio nacional de agricultura urbana do MDS em maio de 2025, acordo de convivência do coletivo em dezembro de 2025 e a primeira feira de economia solidária em fevereiro de 2026.\nNa mesma oficina, pedidas a resumir em poucas palavras o que o lugar significa, as participantes escreveram refúgio, amizade, sustentabilidade, resistência. As crianças são presença cotidiana: uma delas frequenta o espaço desde os dois anos de idade.\nO coletivo convive com dificuldades que ele mesmo nomeia: o trabalho é inteiramente voluntário, o que fragiliza o engajamento; a ausência de personalidade jurídica impede o acesso a editais de financiamento; e paira sobre a área a pressão da especulação imobiliária.",
       "endereco": "R. Nilo Antônio Gazire, 147 — Estoril",
       "cep": "30494-055",
       "regional": "Oeste",
@@ -72,23 +72,62 @@
         -19.9615222
       ],
       "precisao": "rua",
-      "funcionamento": "",
-      "contato": {},
-      "parcerias": [],
-      "fontes": [],
+      "funcionamento": "Manejo coletivo aos sábados, das 8h às 12h. Recesso entre a segunda semana de dezembro e a segunda de janeiro.",
       "eixos": [
         "agroecologia",
         "residuos",
-        "educacao"
+        "educacao",
+        "comercializacao"
+      ],
+      "contato": {
+        "instagram": "https://www.instagram.com/coletivo.cemar/"
+      },
+      "parcerias": [
+        "Coletivo Arandu",
+        "Secretaria Municipal de Limpeza Urbana",
+        "Secretaria de Segurança Alimentar e Nutricional",
+        "Secretaria Municipal de Meio Ambiente",
+        "Rede ECOS — FACE/UFMG"
+      ],
+      "fontes": [
+        {
+          "titulo": "Relatório de oficina de memória, Rede ECOS, 10/10/2026"
+        },
+        {
+          "titulo": "Relatório de reunião com o coletivo, Rede ECOS, 29/10/2026"
+        },
+        {
+          "titulo": "Relatório da feira de aniversário de 7 anos, Rede ECOS, 14/11/2026"
+        },
+        {
+          "titulo": "Relatório de devolução da pesquisa de satisfação, Rede ECOS, 12/12/2026"
+        }
+      ],
+      "imagens": [
+        {
+          "arquivo": "cemar-1.jpg",
+          "legenda": "Canteiros do CEMAR, com o mural do coletivo ao fundo.",
+          "credito": "Acervo Rede ECOS"
+        },
+        {
+          "arquivo": "cemar-2.jpg",
+          "legenda": "Banca de produtos na feira do coletivo.",
+          "credito": "Acervo Rede ECOS"
+        },
+        {
+          "arquivo": "cemar-3.jpg",
+          "legenda": "Peças de crochê expostas na feira de economia solidária.",
+          "credito": "Acervo Rede ECOS"
+        }
       ]
     },
     {
       "slug": "comupra-ribeiro-de-abreu",
       "nome": "Horta Comunitária Ribeiro de Abreu",
-      "nome_completo": "Horta Comunitária Ribeiro de Abreu (COMUPRA)",
+      "nome_completo": "Sede da COMUPRA — Conselho Comunitário Unidos pelo Ribeiro de Abreu",
       "tipo": "comunitaria",
-      "resumo": "",
-      "descricao": "",
+      "resumo": "Horta na antiga Fazenda Capitão Eduardo, no Baixo Onça, ligada ao movimento pela recuperação do Ribeirão Onça.",
+      "descricao": "A sede ocupa o terreno da antiga Fazenda Capitão Eduardo, com registros desde 1871, em uma área extensa que faz divisa com terreno da COPASA. O espaço integra o Baixo Onça — o trecho em que o Ribeirão Onça corre em leito natural, da cachoeira no Novo Aarão Reis até o encontro com o Rio das Velhas, em Santa Luzia — e que abrange os bairros Novo Aarão Reis, Paulo VI, Ouro Minas, Belmonte, Ribeiro de Abreu e o Quilombo Mangueiras, reconhecido como patrimônio imaterial de Belo Horizonte.\nA COMUPRA foi criada em 2001 pela comunidade do Ribeiro de Abreu. Em 2007 deu origem ao Movimento Deixem o Onça Beber Água Limpa, voltado à recuperação ambiental do ribeirão e às condições de vida da região. O território enfrenta falta de mata ciliar, descarte irregular de resíduos e lançamento de esgoto doméstico, além de inundações que, segundo o painel montado pela própria comunidade, afetam mais de 900 famílias.\nA horta tem casa principal em arquitetura rural, onde funcionam cozinha, salas de encontro e uma exposição sobre a história da comunidade — com uma maquete feita por crianças de uma escola —, além de galinheiro, três tanques de peixe, pomares de acerola e jabuticaba e canteiros de hortaliças a céu aberto e em estufa, com hortelã, alface, abóbora e beterraba.\nA história do lugar é contada pelos próprios membros, que conduzem os visitantes pelo terreno. Ao falar da permanência coletiva diante das enchentes, um deles sintetizou: \"Não é resistência, é vivência\".",
       "endereco": "R. Serra dos Órgãos, 335 — Ribeiro de Abreu",
       "cep": "31872-300",
       "regional": "Nordeste",
@@ -97,19 +136,52 @@
         -19.8251256
       ],
       "precisao": "rua",
-      "funcionamento": "",
+      "funcionamento": "Reunião aberta ao público toda segunda terça-feira do mês. Cestas de 5 ou 8 produtos entregues às segundas-feiras.",
+      "eixos": [
+        "agroecologia",
+        "seguranca-alimentar",
+        "comercializacao",
+        "educacao"
+      ],
       "contato": {},
-      "parcerias": [],
-      "fontes": [],
-      "eixos": []
+      "parcerias": [
+        "Movimento Deixem o Onça Beber Água Limpa",
+        "Rede ECOS — FACE/UFMG",
+        "Projeto de extensão Onde Aterrar em Belo Horizonte"
+      ],
+      "fontes": [
+        {
+          "titulo": "Relatório do mutirão na sede da COMUPRA, Rede ECOS, 17/10/2026"
+        },
+        {
+          "titulo": "Painel O nosso Baixo Onça, montado pela comunidade"
+        }
+      ],
+      "imagens": [
+        {
+          "arquivo": "comupra-1.jpg",
+          "legenda": "Painel O nosso Baixo Onça, montado pela comunidade na sede.",
+          "credito": "Acervo Rede ECOS"
+        },
+        {
+          "arquivo": "comupra-2.jpg",
+          "legenda": "Canteiros de hortaliças vistos do alambrado.",
+          "credito": "Acervo Rede ECOS"
+        },
+        {
+          "arquivo": "comupra-3.jpg",
+          "legenda": "Exposição sobre a história da comunidade, montada em caixas.",
+          "credito": "Acervo Rede ECOS"
+        }
+      ]
     },
     {
       "slug": "novo-aarao-reis",
       "nome": "Horta Familiar Novo Aarão Reis",
       "nome_completo": "",
       "tipo": "familiar",
-      "resumo": "",
-      "descricao": "",
+      "resumo": "Terreno setorizado com farmácia viva, biblioteca e pomar, a poucos minutos do Ribeirão Onça.",
+      "descricao": "O terreno é cercado por alambrado e dividido em setores: mudas de bananeira, jardim medicinal identificado como Farmácia Viva, biblioteca, canteiros de verduras, estruturas cobertas e uma área de árvores jovens tutoradas. Os canteiros elevados são numerados e ficam sob tela de sombreamento; placas de madeira nomeiam as plantas.\nO reaproveitamento organiza o espaço inteiro: carretéis de cabo viram mesas, tocos de madeira viram bancos, tambores plásticos e caixas-d'água viram canteiros e vasos. Frases pintadas nas vigas da biblioteca e no alambrado completam o conjunto. Entre as espécies identificadas estão stevia, capuchinho, boldo chinês, hortelã, espada-de-são-jorge, crisântemos, zínias, mamoeiro, aceroleira, goiabeira, amoreira, berinjela, beterraba e pimenteira, além das bananeiras, em grande maioria. Um jabuti é criado pelos membros da horta.\nOs mutirões abrem com um café coletivo no galpão de convivência, para o qual cada pessoa leva um item a partilhar, e seguem em frentes simultâneas de capina, plantio e manutenção da biblioteca. Crianças participam ao lado dos adultos.\nUma trilha curta liga a horta ao Ribeirão Onça. O caminho atravessa vegetação densa e passa por ruínas de casas que antes ocupavam as margens, hoje tomadas pelo mato. Nas árvores próximas à água ficam presos plásticos e tecidos muito acima do nível corrente do rio — marca visível de até onde a água chega nas cheias do período chuvoso, e do quanto ela arrasta.",
       "endereco": "R. 50-A, 59 — Novo Aarão Reis",
       "cep": "",
       "regional": "Norte",
@@ -119,10 +191,41 @@
       ],
       "precisao": "rua",
       "funcionamento": "",
+      "eixos": [
+        "agroecologia",
+        "seguranca-alimentar",
+        "educacao"
+      ],
       "contato": {},
-      "parcerias": [],
-      "fontes": [],
-      "eixos": []
+      "parcerias": [
+        "Rede ECOS — FACE/UFMG",
+        "Projeto de extensão Onde Aterrar em Belo Horizonte"
+      ],
+      "fontes": [
+        {
+          "titulo": "Relatório do mutirão no Novo Aarão Reis, Rede ECOS, 28/11/2026"
+        },
+        {
+          "titulo": "Diário de campo do mutirão de plantio, 16/08/2026"
+        }
+      ],
+      "imagens": [
+        {
+          "arquivo": "novo-aarao-reis-1.jpg",
+          "legenda": "Placa de entrada da Horta Familiar Novo Aarão Reis.",
+          "credito": "Acervo Rede ECOS"
+        },
+        {
+          "arquivo": "novo-aarao-reis-2.jpg",
+          "legenda": "Margaridas e uma borboleta em um dos canteiros.",
+          "credito": "Acervo Rede ECOS"
+        },
+        {
+          "arquivo": "novo-aarao-reis-3.jpg",
+          "legenda": "Capina na área de árvores jovens, durante o mutirão.",
+          "credito": "Acervo Rede ECOS"
+        }
+      ]
     }
   ]
 }

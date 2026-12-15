@@ -53,7 +53,8 @@ Abra `data/iniciativas.json` e copie um registro existente dentro da lista
 | `contato` | objeto livre: `{"email": "...", "instagram": "https://..."}` |
 | `parcerias` | lista de nomes |
 | `eixos` | lista de `id` declarados em `eixos`, no topo do arquivo; uma iniciativa pode ter vários |
-| `fontes` | lista de `{"titulo": "...", "url": "..."}` |
+| `fontes` | lista de `{"titulo": "..."}`, com `url` opcional |
+| `imagens` | lista de `{"arquivo": "...", "legenda": "...", "credito": "..."}` |
 
 Campos vazios simplesmente não aparecem na ficha. Uma iniciativa sem descrição
 entra no acervo assim mesmo, marcada como ficha em aberto — o acervo cresce
@@ -81,6 +82,35 @@ tentar representar duas dimensões com um único símbolo.
 
 Os eixos atuais estão declarados em `eixos`, no topo do arquivo, e podem ser
 acrescentados à vontade: não há limite de três, porque não consomem a paleta.
+
+## Fotografias
+
+As imagens ficam em `assets/fotos/`, e uma miniatura de mesmo nome em
+`assets/fotos/mini/` — a miniatura alimenta a listagem do acervo, a imagem
+grande alimenta a ficha. A primeira imagem da lista `imagens` é a de abertura;
+as demais formam a galeria.
+
+Duas regras valem para tudo o que entra aqui.
+
+**Pessoas.** Só entram fotografias em que não há rostos identificáveis. Não é
+um capricho estético: o acervo é público e as pessoas retratadas não deram
+consentimento de imagem para publicação na web. Fotos de pessoas trabalhando
+podem entrar quando o rosto não aparece.
+
+**Metadados.** As imagens são reprocessadas antes de entrar no repositório,
+o que descarta o EXIF — inclusive as coordenadas de GPS que celulares gravam
+na foto. Publicar a imagem original exporia a localização exata registrada no
+momento do disparo. Para preparar uma nova foto:
+
+```
+python3 -c "
+from PIL import Image
+im = Image.open('origem.jpg').convert('RGB'); im.thumbnail((1200,1200))
+limpa = Image.new('RGB', im.size); limpa.paste(im)
+limpa.save('assets/fotos/nome.jpg', quality=76, optimize=True)
+limpa.thumbnail((560,560)); limpa.save('assets/fotos/mini/nome.jpg', quality=74)
+"
+```
 
 ## Camada das regionais (opcional)
 
