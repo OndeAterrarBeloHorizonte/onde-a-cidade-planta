@@ -572,3 +572,21 @@ footer::before {
 .equipe p { margin: 0; max-width: 62ch; }
 
 }
+
+/* ---------- dicionário de conceitos ---------- */
+
+.verbete { padding: 30px 0; border-top: 1px solid var(--linha); max-width: 68ch; }
+.verbete:first-child { border-top: 0; padding-top: 4px; }
+.verbete h3 {
+  font-family: "Archivo", sans-serif; font-stretch: 112%;
+  font-size: 23px; font-weight: 600; letter-spacing: -0.018em;
+  margin: 0 0 10px; color: var(--verde-fundo);
+}
+.verbete p { margin: 0 0 16px; }
+.verbete p:last-child { margin-bottom: 0; }
+
+.rotulo-curto { display: none; }
+@media (max-width: 760px) {
+  .rotulo-longo { display: none; }
+  .rotulo-curto { display: inline; }
+}

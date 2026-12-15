@@ -6,6 +6,7 @@ const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).
 const semAcento = s => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
 let ACERVO = null, TIPOS = {}, EIXOS = {}, REGIONAIS = [], INICIATIVAS = [], LIMITE = null;
+let CONCEITOS = [];
 let mapa = null, camadaPontos = null, camadaRegionais = null;
 
 const filtro = { busca: '', tipos: new Set(), eixos: new Set(), regionais: new Set() };
@@ -17,12 +18,14 @@ Promise.all([
   ACERVO = base.acervo;
   INICIATIVAS = base.iniciativas;
   REGIONAIS = base.regionais || [];
+  CONCEITOS = base.conceitos || [];
   LIMITE = limite;
   base.tipos.forEach(t => { TIPOS[t.id] = { ...t, hex: css(SERIES[(t.cor - 1) % SERIES.length]) }; });
   (base.eixos || []).forEach(e => { EIXOS[e.id] = e; });
 
   montarAbertura();
   montarAcervo();
+  montarConceitos();
   montarMapa();
   montarControles();
   aplicar();
@@ -64,6 +67,20 @@ function montarAcervo() {
       '</div>' +
     '</a>';
   }).join('');
+}
+
+/* ---------- dicionário de conceitos ---------- */
+
+function montarConceitos() {
+  const alvo = document.getElementById('lista-conceitos');
+  if (!alvo) return;
+  const ordenados = [...CONCEITOS].sort((a, b) => a.termo.localeCompare(b.termo, 'pt-BR'));
+  alvo.innerHTML = ordenados.map(c =>
+    '<article class="verbete">' +
+      '<h3>' + c.termo + '</h3>' +
+      c.definicao.split('\n').map(par => '<p>' + par + '</p>').join('') +
+    '</article>'
+  ).join('');
 }
 
 /* ---------- mapa ---------- */
@@ -243,7 +260,7 @@ function montarDistribuicao(lista) {
 
 /* ---------- ficha ---------- */
 
-const ABAS = ['bh', 'hortas', 'sobre', 'equipe', 'contato', 'dados'];
+const ABAS = ['bh', 'hortas', 'sobre', 'conceitos', 'equipe', 'contato', 'dados'];
 const ABA_PADRAO = 'bh';
 
 function mostrarAba(aba) {

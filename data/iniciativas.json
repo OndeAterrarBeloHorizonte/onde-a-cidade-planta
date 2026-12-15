@@ -253,5 +253,19 @@
         }
       ]
     }
+  ],
+  "conceitos": [
+    {
+      "termo": "Agroecologia",
+      "definicao": "Modo de produzir alimentos que trata a lavoura como um ecossistema, e não como uma linha de montagem: em vez de corrigir o solo com insumos externos, trabalha com os ciclos que já existem ali — matéria orgânica, água, diversidade de espécies, controle biológico de pragas. A formulação mais corrente a descreve em três registros simultâneos: é uma ciência, com método e produção de conhecimento próprios; é um conjunto de práticas de manejo; e é um movimento social, que disputa quem decide o que se planta, como e para quem.\nNas hortas deste acervo os três registros aparecem juntos. O consórcio de espécies e a compostagem são prática; as oficinas e os diários de campo são produção de conhecimento; e a existência de uma horta em terreno público, contra a pressão por outros usos do solo, é posição política."
+    },
+    {
+      "termo": "Crise climática",
+      "definicao": "Nome que se dá à desestabilização do sistema climático provocada pelo acúmulo de gases de efeito estufa na atmosfera desde a industrialização. O termo foi substituindo “mudança climática” — que sugere um processo gradual e neutro — para marcar urgência e responsabilidade.\nA crise não se distribui por igual. Em Belo Horizonte ela se manifesta de forma localizada e desigual: as chuvas concentradas atingem primeiro quem mora às margens dos cursos d’água canalizados ou ocupados, e as ilhas de calor são mais severas onde há menos árvores — em geral, os bairros de menor renda. É por isso que uma horta urbana não é só uma questão de alimento: cobertura do solo, vegetação e permeabilidade são variáveis climáticas na escala do quarteirão."
+    },
+    {
+      "termo": "Hortas urbanas",
+      "definicao": "Áreas de cultivo de alimentos dentro da cidade, em terrenos públicos ou privados, mantidas por famílias, coletivos, escolas ou pelo poder público. Costumam ser distinguidas pela forma de gestão: a horta comunitária é cuidada por um coletivo que divide trabalho e colheita; a horta familiar organiza-se em torno de um núcleo doméstico, ainda que aberta à vizinhança; a horta institucional pertence a um equipamento público ou privado.\nO que separa a horta urbana da agricultura periurbana não é o tamanho, mas o entorno: ela disputa solo com o mercado imobiliário, depende de água tratada ou de nascentes urbanas e responde a regras de uso do solo pensadas para edificações. Essa fricção explica por que tantas hortas da cidade ocupam terrenos de posse indefinida — e por que a permanência delas é sempre uma conquista provisória."
+    }
   ]
 }
