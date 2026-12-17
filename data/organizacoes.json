@@ -1,0 +1,90 @@
+{
+  "tipos": [
+    { "id": "sociedade-civil", "rotulo": "Organização da sociedade civil" },
+    { "id": "coletivo", "rotulo": "Coletivo e articulação" },
+    { "id": "cooperativa", "rotulo": "Cooperativa e rede de comercialização" },
+    { "id": "pesquisa", "rotulo": "Pesquisa e extensão" },
+    { "id": "conselho", "rotulo": "Conselho e poder público" }
+  ],
+  "organizacoes": [
+    {
+      "slug": "rede", "tipo": "sociedade-civil",
+      "nome": "REDE", "nome_completo": "Rede de Intercâmbio de Tecnologias Alternativas",
+      "desde": "1986", "site": "https://redemg.org.br", "instagram": "",
+      "descricao": "Organização da sociedade civil sem fins lucrativos que atua desde 1986 na construção da agroecologia no campo e na cidade, nas dimensões da produção, da construção social de mercados e da organização popular. É a mais antiga das organizações aqui listadas e esteve envolvida em boa parte dos programas que fizeram de BH uma referência no tema.",
+      "temas": ["agroecologia", "comercializacao", "educacao"]
+    },
+    {
+      "slug": "amau", "tipo": "coletivo",
+      "nome": "AMAU", "nome_completo": "Articulação Metropolitana de Agricultura Urbana",
+      "site": "", "instagram": "",
+      "descricao": "Coletivo que reúne organizações da sociedade civil, agricultoras e agricultores, grupos de prática agroecológica, associações comunitárias, pesquisadoras e pesquisadores e movimentos sociais da região metropolitana de Belo Horizonte. É o espaço onde as hortas da cidade se encontram entre si.",
+      "temas": ["agroecologia", "seguranca-alimentar"]
+    },
+    {
+      "slug": "aue", "tipo": "pesquisa",
+      "nome": "Grupo AUÊ!", "nome_completo": "Grupo de Estudos em Agroecologia Urbana",
+      "vinculo": "Instituto de Geociências, UFMG",
+      "site": "", "instagram": "",
+      "descricao": "Grupo de estudos e extensão da própria UFMG dedicado à agroecologia urbana, com presença longa nas hortas comunitárias da cidade. Pesquisadoras do grupo ocupam assento na presidência do conselho municipal de segurança alimentar.",
+      "temas": ["agroecologia", "educacao"]
+    },
+    {
+      "slug": "comusan", "tipo": "conselho",
+      "nome": "COMUSAN-BH", "nome_completo": "Conselho Municipal de Segurança Alimentar e Nutricional",
+      "site": "https://prefeitura.pbh.gov.br/seguranca-alimentar-nutricional/conselhos/comusan", "instagram": "",
+      "descricao": "Instância de controle social da política alimentar do município. Sua composição reserva assentos para instituições que atuam em reforma agrária, agricultura familiar, agricultura urbana, agroecologia e meio ambiente — o que faz dele o canal institucional por onde as hortas podem incidir sobre a política que as rege.",
+      "temas": ["seguranca-alimentar", "agroecologia"]
+    },
+    {
+      "slug": "smsan", "tipo": "conselho",
+      "nome": "SMSAN", "nome_completo": "Secretaria Municipal de Segurança Alimentar e Nutricional",
+      "vinculo": "Prefeitura de Belo Horizonte",
+      "site": "https://prefeitura.pbh.gov.br/seguranca-alimentar-nutricional/legislacao", "instagram": "",
+      "descricao": "Órgão responsável pelo fomento à agricultura urbana no município: publica os editais de credenciamento, cede as áreas públicas e presta assessoria técnica às unidades produtivas. É a contraparte pública de todas as iniciativas deste acervo.",
+      "temas": ["seguranca-alimentar", "agroecologia"]
+    },
+    {
+      "slug": "rede-terra-viva", "tipo": "cooperativa",
+      "nome": "Rede Terra Viva",
+      "site": "", "instagram": "",
+      "descricao": "Rede de produção e comercialização agroecológica com feira própria em Belo Horizonte, reunindo alimentos de assentamentos, da agricultura familiar e de hortas urbanas, além de produtos de limpeza e higiene de base artesanal.",
+      "temas": ["comercializacao", "agroecologia"]
+    },
+    {
+      "slug": "rede-sisal", "tipo": "cooperativa",
+      "nome": "Rede Sisal",
+      "site": "", "instagram": "",
+      "descricao": "União de organizações que hoje gere a Central de Abastecimento da Agricultura Familiar e Urbana (CAFA), entreposto comercial apoiado pela prefeitura. Importa para a pergunta que toda horta enfrenta mais cedo ou mais tarde: por onde escoar o que se colhe.",
+      "temas": ["comercializacao"]
+    },
+    {
+      "slug": "cooperana", "tipo": "cooperativa",
+      "nome": "COOPERANA", "nome_completo": "Cooperativa da Agricultura Camponesa da Região Metropolitana de Belo Horizonte",
+      "site": "", "instagram": "",
+      "descricao": "Cooperativa de agricultores camponeses da região metropolitana, presente nos circuitos de comercialização agroecológica da capital.",
+      "temas": ["comercializacao", "agroecologia"]
+    },
+    {
+      "slug": "canteiros", "tipo": "cooperativa",
+      "nome": "Cooperativa Canteiros",
+      "site": "", "instagram": "",
+      "descricao": "Cooperativa citada na literatura sobre o movimento agroecológico de Belo Horizonte como um dos coletivos que sustentam a produção e a circulação de alimentos agroecológicos na cidade.",
+      "temas": ["comercializacao", "agroecologia"]
+    },
+    {
+      "slug": "amanu", "tipo": "sociedade-civil",
+      "nome": "Associação Amanu",
+      "site": "", "instagram": "",
+      "descricao": "Associação que atua em educação e organização comunitária no campo da agroecologia em Belo Horizonte.",
+      "temas": ["educacao", "agroecologia"]
+    },
+    {
+      "slug": "agroecologia-na-periferia", "tipo": "coletivo",
+      "nome": "Agroecologia na Periferia",
+      "site": "", "instagram": "",
+      "descricao": "Coletivo voltado ao fortalecimento da agroecologia nos territórios periféricos de Belo Horizonte e região metropolitana, com atuação em parceria com a secretaria municipal de segurança alimentar e com o Movimento dos Trabalhadores Rurais Sem Terra.",
+      "temas": ["agroecologia", "seguranca-alimentar"]
+    }
+  ]
+}

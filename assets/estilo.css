@@ -436,6 +436,13 @@ footer::before {
     scrollbar-width: none; padding-bottom: 2px;
   }
   .grupo-filtro .fichas::-webkit-scrollbar { display: none; }
+  /* Na Biblioteca e na Rede os conjuntos são curtos: cabem quebrando a
+     linha, e ver todas as opções de uma vez ajuda quem chega sem saber
+     o que o acervo guarda. */
+  .barra-biblioteca .grupo-filtro .fichas,
+  .barra-rede .grupo-filtro .fichas { flex-wrap: wrap; overflow-x: visible; }
+  .barra-biblioteca .grupo-filtro,
+  .barra-rede .grupo-filtro { align-items: flex-start; flex-direction: column; gap: 7px; }
   .ficha-filtro { flex: 0 0 auto; }
   .ficha-filtro { font-size: 12px; padding: 8px 10px; }
   .ficha h1 { font-size: clamp(26px, 7.4vw, 34px); }
@@ -610,6 +617,42 @@ footer::before {
   font-family: "Archivo", sans-serif; font-size: 11px;
   color: var(--tinta-fraca); border: 1px solid var(--linha);
   border-radius: 999px; padding: 1px 9px; margin-left: 10px;
+}
+.ambito-material { color: var(--tinta-fraca); }
+.ambito-material::before { content: " · "; }
+.subtitulo-material {
+  font-size: 15px; color: var(--tinta-fraca);
+  margin: 0 0 6px; line-height: 1.35;
+}
+.campo-busca { flex: 1 1 240px; min-width: 200px; }
+.campo-busca input {
+  width: 100%; font: inherit; font-size: 15px;
+  padding: 8px 12px; border: 1px solid var(--linha);
+  border-radius: 6px; background: var(--papel-alto); color: var(--tinta);
+}
+.campo-busca input:focus-visible { outline: 2px solid var(--foco); outline-offset: 1px; }
+.contagem {
+  font-family: "Archivo", sans-serif; font-size: 12px;
+  color: var(--tinta-fraca); margin: 0 0 18px;
+}
+.grade-rede {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 0 44px;
+}
+.organizacao { padding: 26px 0; border-top: 1px solid var(--linha); }
+.organizacao h3 {
+  font-family: "Archivo", sans-serif; font-stretch: 112%;
+  font-size: 20px; font-weight: 600; letter-spacing: -0.015em;
+  margin: 0 0 4px; line-height: 1.22;
+}
+.rodape-material .elos {
+  margin-left: auto; font-family: "Archivo", sans-serif; font-size: 13px;
+}
+.rodape-material .elos a { color: var(--verde-fundo); }
+.rodape-material .elos .sep { color: var(--tinta-fraca); margin: 0 7px; }
+@media (max-width: 760px) {
+  .grade-rede { grid-template-columns: 1fr; gap: 0; }
+  .rodape-material .elos { margin-left: 0; width: 100%; margin-top: 4px; }
 }
 .credito-material { font-size: 14px; color: var(--tinta-fraca); margin: 0 0 12px; }
 .nota-material { margin: 0 0 14px; }

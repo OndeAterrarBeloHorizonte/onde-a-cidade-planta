@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400&display=swap">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="assets/estilo.css?v=27">
+<link rel="stylesheet" href="assets/estilo.css?v=32">
 </head>
 <body>
 
@@ -21,6 +21,7 @@
       <a href="#/hortas" data-aba="hortas">Hortas urbanas</a>
       <a href="#/bh" data-aba="bh">Belo Horizonte</a>
       <a href="#/biblioteca" data-aba="biblioteca">Biblioteca</a>
+      <a href="#/rede" data-aba="rede">Rede</a>
       <a href="#/conceitos" data-aba="conceitos"><span class="rotulo-longo">Dicionário de conceitos</span><span class="rotulo-curto">Conceitos</span></a>
       <a href="#/equipe" data-aba="equipe">Equipe</a>
       <a href="#/contato" data-aba="contato">Contato</a>
@@ -136,15 +137,38 @@
   <section>
     <div class="envelope">
       <h2>Biblioteca</h2>
-      <p class="conduz">Plataformas, artigos, relatórios e materiais que ajudam a entender ou a fazer agricultura urbana. Cada registro traz, além da referência, uma nota sobre por que ele interessa a este acervo.</p>
+      <p class="conduz">Leis e decretos, plataformas, ferramentas, dados abertos e estudos — o que ajuda a entender ou a fazer agricultura urbana. Busque por palavra ou use os filtros: tipo de material, âmbito, tema. Cada registro traz, além da referência, uma nota sobre por que ele interessa a este acervo.</p>
 
       <div class="barra-filtros barra-biblioteca">
+        <div class="grupo-filtro campo-busca">
+          <label class="rotulo-filtro" for="busca-material">Buscar</label>
+          <input type="search" id="busca-material" placeholder="título, autoria, assunto…" autocomplete="off">
+        </div>
         <div class="grupo-filtro"><span class="rotulo-filtro">Tipo</span><div id="filtros-material" class="fichas"></div></div>
+        <div class="grupo-filtro"><span class="rotulo-filtro">Âmbito</span><div id="filtros-ambito" class="fichas"></div></div>
         <div class="grupo-filtro"><span class="rotulo-filtro">Tema</span><div id="filtros-tema" class="fichas"></div></div>
         <button id="limpar-biblioteca" type="button">Limpar filtros</button>
       </div>
 
+      <p class="contagem" id="contagem-materiais"></p>
       <div id="lista-materiais"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== Rede ===== -->
+<div class="painel oculto" id="painel-rede">
+  <section>
+    <div class="envelope">
+      <h2>Rede</h2>
+      <p class="conduz">Organizações, coletivos, cooperativas e instâncias públicas que fazem a agricultura urbana e a agroecologia acontecerem em Belo Horizonte. Nenhuma horta se sustenta sozinha; esta é a trama em que as deste acervo estão.</p>
+
+      <div class="barra-filtros barra-rede">
+        <div class="grupo-filtro"><span class="rotulo-filtro">Tipo</span><div id="filtros-organizacao" class="fichas"></div></div>
+        <button id="limpar-rede" type="button">Limpar filtros</button>
+      </div>
+
+      <div id="lista-organizacoes" class="grade-rede"></div>
     </div>
   </section>
 </div>
@@ -305,6 +329,6 @@
 </footer>
 
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="assets/app.js?v=27"></script>
+<script src="assets/app.js?v=32"></script>
 </body>
 </html>

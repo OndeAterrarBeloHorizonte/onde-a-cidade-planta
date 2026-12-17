@@ -7,7 +7,9 @@ const semAcento = s => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowe
 
 let ACERVO = null, TIPOS = {}, EIXOS = {}, REGIONAIS = [], INICIATIVAS = [], LIMITE = null;
 let CONCEITOS = [], MATERIAIS = [], TIPOS_MATERIAL = {};
-const filtroBib = { tipos: new Set(), temas: new Set() };
+let ORGANIZACOES = [], TIPOS_ORG = {};
+const filtroBib = { tipos: new Set(), temas: new Set(), ambitos: new Set(), busca: '' };
+const filtroRede = { tipos: new Set() };
 let mapa = null, camadaPontos = null, camadaRegionais = null;
 
 const filtro = { busca: '', tipos: new Set(), eixos: new Set(), regionais: new Set() };
@@ -15,10 +17,13 @@ const filtro = { busca: '', tipos: new Set(), eixos: new Set(), regionais: new S
 Promise.all([
   fetch('data/iniciativas.json').then(r => r.json()),
   fetch('data/bh-limite.geojson').then(r => r.json()),
-  fetch('data/materiais.json').then(r => (r.ok ? r.json() : { tipos: [], materiais: [] }))
-]).then(([base, limite, biblioteca]) => {
+  fetch('data/materiais.json').then(r => (r.ok ? r.json() : { tipos: [], materiais: [] })),
+  fetch('data/organizacoes.json').then(r => (r.ok ? r.json() : { tipos: [], organizacoes: [] }))
+]).then(([base, limite, biblioteca, rede]) => {
   MATERIAIS = biblioteca.materiais || [];
   (biblioteca.tipos || []).forEach(t => { TIPOS_MATERIAL[t.id] = t; });
+  ORGANIZACOES = rede.organizacoes || [];
+  (rede.tipos || []).forEach(t => { TIPOS_ORG[t.id] = t; });
   ACERVO = base.acervo;
   INICIATIVAS = base.iniciativas;
   REGIONAIS = base.regionais || [];
@@ -31,6 +36,7 @@ Promise.all([
   montarAcervo();
   montarConceitos();
   montarBiblioteca();
+  montarRede();
   montarMapa();
   montarControles();
   aplicar();
@@ -92,31 +98,42 @@ function montarConceitos() {
 
 function montarBiblioteca() {
   const alvoTipos = document.getElementById('filtros-material');
-  const alvoTemas = document.getElementById('filtros-tema');
   if (!alvoTipos) return;
 
   const presentes = new Set(MATERIAIS.map(m => m.tipo));
   Object.values(TIPOS_MATERIAL).filter(t => presentes.has(t.id)).forEach(t => {
     const b = ficha(alvoTipos, t.id, t.rotulo);
-    b.addEventListener('click', () => {
-      filtroBib.tipos.has(t.id) ? filtroBib.tipos.delete(t.id) : filtroBib.tipos.add(t.id);
-      b.setAttribute('aria-pressed', filtroBib.tipos.has(t.id));
-      pintarBiblioteca();
-    });
+    b.addEventListener('click', () => alternar(filtroBib.tipos, t.id, b, pintarBiblioteca));
   });
 
+  const alvoAmbitos = document.getElementById('filtros-ambito');
+  const ordemAmbito = ['Belo Horizonte', 'Minas Gerais', 'Brasil', 'Internacional'];
+  const ambitos = [...new Set(MATERIAIS.map(m => m.ambito).filter(Boolean))]
+    .sort((a, b) => {
+      const ia = ordemAmbito.indexOf(a), ib = ordemAmbito.indexOf(b);
+      return (ia < 0 ? 9 : ia) - (ib < 0 ? 9 : ib) || a.localeCompare(b, 'pt-BR');
+    });
+  ambitos.forEach(nome => {
+    const b = ficha(alvoAmbitos, nome, nome);
+    b.addEventListener('click', () => alternar(filtroBib.ambitos, nome, b, pintarBiblioteca));
+  });
+
+  const alvoTemas = document.getElementById('filtros-tema');
   const temas = new Set(MATERIAIS.flatMap(m => m.temas || []));
   Object.values(EIXOS).filter(e => temas.has(e.id)).forEach(e => {
     const b = ficha(alvoTemas, e.id, e.rotulo);
-    b.addEventListener('click', () => {
-      filtroBib.temas.has(e.id) ? filtroBib.temas.delete(e.id) : filtroBib.temas.add(e.id);
-      b.setAttribute('aria-pressed', filtroBib.temas.has(e.id));
-      pintarBiblioteca();
-    });
+    b.addEventListener('click', () => alternar(filtroBib.temas, e.id, b, pintarBiblioteca));
+  });
+
+  const busca = document.getElementById('busca-material');
+  busca.addEventListener('input', () => {
+    filtroBib.busca = busca.value.trim().toLowerCase();
+    pintarBiblioteca();
   });
 
   document.getElementById('limpar-biblioteca').addEventListener('click', () => {
-    filtroBib.tipos.clear(); filtroBib.temas.clear();
+    filtroBib.tipos.clear(); filtroBib.temas.clear(); filtroBib.ambitos.clear();
+    filtroBib.busca = ''; busca.value = '';
     document.querySelectorAll('.barra-biblioteca .ficha-filtro')
       .forEach(b => b.setAttribute('aria-pressed', 'false'));
     pintarBiblioteca();
@@ -125,22 +142,43 @@ function montarBiblioteca() {
   pintarBiblioteca();
 }
 
+function alternar(conjunto, valor, botao, redesenhar) {
+  conjunto.has(valor) ? conjunto.delete(valor) : conjunto.add(valor);
+  botao.setAttribute('aria-pressed', conjunto.has(valor));
+  redesenhar();
+}
+
 function pintarBiblioteca() {
-  const visiveis = MATERIAIS.filter(m =>
-    (!filtroBib.tipos.size || filtroBib.tipos.has(m.tipo)) &&
-    (!filtroBib.temas.size || (m.temas || []).some(t => filtroBib.temas.has(t)))
-  );
+  const termo = semAcento(filtroBib.busca);
+  const visiveis = MATERIAIS.filter(m => {
+    if (filtroBib.tipos.size && !filtroBib.tipos.has(m.tipo)) return false;
+    if (filtroBib.ambitos.size && !filtroBib.ambitos.has(m.ambito)) return false;
+    if (filtroBib.temas.size && !(m.temas || []).some(t => filtroBib.temas.has(t))) return false;
+    if (!termo) return true;
+    const campos = [m.titulo, m.subtitulo, m.autoria, m.ambito, m.descricao,
+      (m.temas || []).map(t => (EIXOS[t] || {}).rotulo).join(' '),
+      (TIPOS_MATERIAL[m.tipo] || {}).rotulo].join(' ');
+    return semAcento(campos).includes(termo);
+  });
+
+  const total = MATERIAIS.length;
+  const conta = document.getElementById('contagem-materiais');
+  conta.textContent = visiveis.length === total
+    ? total + ' registros'
+    : visiveis.length + ' de ' + total + ' registros';
 
   document.getElementById('lista-materiais').innerHTML = visiveis.map(m => {
     const credito = [m.autoria, m.fonte, m.ano].filter(Boolean).join(' · ');
+    const nota = m.link_nota ? '<span class="sem-link">' + m.link_nota + '</span>' : '';
     const titulo = m.url
       ? '<a href="' + m.url + '" rel="noopener">' + m.titulo + '</a>'
       : m.titulo;
-    const semLink = m.url ? '' : '<span class="sem-link">sem link público</span>';
     return '<article class="material">' +
-      '<p class="tipo-material">' + ((TIPOS_MATERIAL[m.tipo] || {}).rotulo || m.tipo) + '</p>' +
+      '<p class="tipo-material">' + ((TIPOS_MATERIAL[m.tipo] || {}).rotulo || m.tipo) +
+        (m.ambito ? '<span class="ambito-material">' + m.ambito + '</span>' : '') + '</p>' +
       '<h3>' + titulo + '</h3>' +
-      '<p class="credito-material">' + credito + semLink + '</p>' +
+      (m.subtitulo ? '<p class="subtitulo-material">' + m.subtitulo + '</p>' : '') +
+      '<p class="credito-material">' + credito + nota + '</p>' +
       '<p class="nota-material">' + m.descricao + '</p>' +
       '<p class="rodape-material">' +
         (m.temas || []).map(t => '<span class="tema">' + ((EIXOS[t] || {}).rotulo || t) + '</span>').join('') +
@@ -149,6 +187,52 @@ function pintarBiblioteca() {
       '</p>' +
     '</article>';
   }).join('') || '<p class="resultado nenhum">Nenhum material atende a esses filtros.</p>';
+}
+
+/* ---------- rede ---------- */
+
+function montarRede() {
+  const alvo = document.getElementById('filtros-organizacao');
+  if (!alvo) return;
+
+  const presentes = new Set(ORGANIZACOES.map(o => o.tipo));
+  Object.values(TIPOS_ORG).filter(t => presentes.has(t.id)).forEach(t => {
+    const b = ficha(alvo, t.id, t.rotulo);
+    b.addEventListener('click', () => alternar(filtroRede.tipos, t.id, b, pintarRede));
+  });
+
+  document.getElementById('limpar-rede').addEventListener('click', () => {
+    filtroRede.tipos.clear();
+    document.querySelectorAll('.barra-rede .ficha-filtro')
+      .forEach(b => b.setAttribute('aria-pressed', 'false'));
+    pintarRede();
+  });
+
+  pintarRede();
+}
+
+function pintarRede() {
+  const visiveis = ORGANIZACOES.filter(o =>
+    !filtroRede.tipos.size || filtroRede.tipos.has(o.tipo));
+
+  document.getElementById('lista-organizacoes').innerHTML = visiveis.map(o => {
+    const elos = [];
+    if (o.site) elos.push('<a href="' + o.site + '" rel="noopener">site</a>');
+    if (o.instagram) elos.push('<a href="https://instagram.com/' + o.instagram.replace('@', '') +
+      '" rel="noopener">@' + o.instagram.replace('@', '') + '</a>');
+    const sub = [o.nome_completo, o.vinculo].filter(Boolean).join(' — ');
+    return '<article class="organizacao">' +
+      '<p class="tipo-material">' + ((TIPOS_ORG[o.tipo] || {}).rotulo || o.tipo) +
+        (o.desde ? ' · desde ' + o.desde : '') + '</p>' +
+      '<h3>' + o.nome + '</h3>' +
+      (sub ? '<p class="subtitulo-material">' + sub + '</p>' : '') +
+      '<p class="nota-material">' + o.descricao + '</p>' +
+      '<p class="rodape-material">' +
+        (o.temas || []).map(t => '<span class="tema">' + ((EIXOS[t] || {}).rotulo || t) + '</span>').join('') +
+        (elos.length ? '<span class="elos">' + elos.join('<span class="sep">·</span>') + '</span>' : '') +
+      '</p>' +
+    '</article>';
+  }).join('') || '<p class="resultado nenhum">Nenhuma organização atende a esses filtros.</p>';
 }
 
 /* ---------- mapa ---------- */
@@ -328,7 +412,7 @@ function montarDistribuicao(lista) {
 
 /* ---------- ficha ---------- */
 
-const ABAS = ['bh', 'hortas', 'sobre', 'biblioteca', 'conceitos', 'equipe', 'contato', 'dados'];
+const ABAS = ['bh', 'hortas', 'sobre', 'biblioteca', 'rede', 'conceitos', 'equipe', 'contato', 'dados'];
 const ABA_PADRAO = 'bh';
 
 function mostrarAba(aba) {

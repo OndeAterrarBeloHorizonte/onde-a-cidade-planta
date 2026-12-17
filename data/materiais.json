@@ -1,60 +1,539 @@
 {
+  "grupos": [
+    {
+      "id": "leis",
+      "rotulo": "Leis e políticas públicas",
+      "conduz": "O que a lei garante, quem decide e por onde passa o pedido de uma nova horta. Começa em Belo Horizonte e vai até as normas federais que dão base a tudo."
+    },
+    {
+      "id": "plataformas",
+      "rotulo": "Plataformas e mapeamentos",
+      "conduz": "Iniciativas que reúnem experiências de agricultura urbana e agroecologia em outras escalas — do bairro ao país inteiro."
+    },
+    {
+      "id": "ferramentas",
+      "rotulo": "Ferramentas para quem planta",
+      "conduz": "Coisas de uso prático: escolher espécies, planejar o plantio, organizar um sistema agroflorestal."
+    },
+    {
+      "id": "dados",
+      "rotulo": "Dados abertos e mapas",
+      "conduz": "Onde buscar a base cartográfica da cidade, os dados oficiais das unidades produtivas e séries sobre vegetação urbana."
+    },
+    {
+      "id": "estudos",
+      "rotulo": "Estudos e publicações",
+      "conduz": "Pesquisa sobre agricultura urbana, em Belo Horizonte e no Brasil, incluindo o que a própria Rede ECOS produziu."
+    }
+  ],
   "tipos": [
-    { "id": "plataforma", "rotulo": "Plataforma" },
-    { "id": "artigo", "rotulo": "Artigo" },
-    { "id": "relatorio", "rotulo": "Relatório" },
-    { "id": "livro", "rotulo": "Livro" },
-    { "id": "video", "rotulo": "Vídeo" },
-    { "id": "legislacao", "rotulo": "Legislação" }
+    {
+      "id": "lei",
+      "rotulo": "Lei"
+    },
+    {
+      "id": "decreto",
+      "rotulo": "Decreto"
+    },
+    {
+      "id": "plataforma",
+      "rotulo": "Plataforma"
+    },
+    {
+      "id": "ferramenta",
+      "rotulo": "Ferramenta"
+    },
+    {
+      "id": "dados",
+      "rotulo": "Dados abertos"
+    },
+    {
+      "id": "artigo",
+      "rotulo": "Artigo"
+    },
+    {
+      "id": "relatorio",
+      "rotulo": "Relatório"
+    },
+    {
+      "id": "livro",
+      "rotulo": "Livro"
+    }
   ],
   "materiais": [
     {
-      "slug": "o-que-plantar",
+      "slug": "lei-10255-bh",
+      "grupo": "leis",
+      "tipo": "lei",
+      "titulo": "Lei municipal nº 10.255, de 13 de setembro de 2011",
+      "subtitulo": "Institui a Política Municipal de Apoio à Agricultura Urbana",
+      "autoria": "Município de Belo Horizonte",
+      "ano": "2011",
+      "url": "https://prefeitura.pbh.gov.br/seguranca-alimentar-nutricional/legislacao",
+      "descricao": "É a norma que criou a política de agricultura urbana da cidade, como parte da política municipal de abastecimento. Abrange o cultivo de hortaliças, plantas medicinais, espécies frutíferas e flores, além do manejo florestal. Toda horta apoiada pela prefeitura existe sob esta lei.",
+      "temas": [
+        "agroecologia",
+        "seguranca-alimentar"
+      ],
+      "ambito": "Belo Horizonte"
+    },
+    {
+      "slug": "decreto-18385-bh",
+      "grupo": "leis",
+      "tipo": "decreto",
+      "titulo": "Decreto municipal nº 18.385, de 14 de julho de 2023",
+      "subtitulo": "Regulamenta a Lei nº 10.255/2011",
+      "autoria": "Município de Belo Horizonte",
+      "ano": "2023",
+      "url": "https://prefeitura.pbh.gov.br/seguranca-alimentar-nutricional/legislacao",
+      "descricao": "A peça operacional da política: é aqui que está o caminho concreto para abrir uma horta. O art. 14 determina que as demandas por novas unidades produtivas entrem por edital; o art. 15 trata da identificação das áreas, feita por pactuação no Grupo de Controle e Monitoramento de Áreas Públicas e por consulta pública. As três iniciativas deste acervo passaram por esse percurso.",
+      "temas": [
+        "agroecologia",
+        "seguranca-alimentar"
+      ],
+      "ambito": "Belo Horizonte"
+    },
+    {
+      "slug": "lei-11181-bh",
+      "grupo": "leis",
+      "tipo": "lei",
+      "titulo": "Lei municipal nº 11.181, de 8 de agosto de 2019",
+      "subtitulo": "Aprova o Plano Diretor de Belo Horizonte",
+      "autoria": "Município de Belo Horizonte",
+      "ano": "2019",
+      "url": "https://prefeitura.pbh.gov.br/sites/default/files/estrutura-de-governo/meio-ambiente/lei11181-atual.pdf",
+      "descricao": "O Plano Diretor inclui, entre os objetivos da política urbana do município, incentivar as atividades de agricultura urbana. Importa porque desloca a horta do campo da assistência para o do planejamento da cidade: ela passa a ser uso legítimo do solo urbano, não concessão temporária.",
+      "temas": [
+        "agroecologia"
+      ],
+      "ambito": "Belo Horizonte"
+    },
+    {
+      "slug": "lei-7166-bh",
+      "grupo": "leis",
+      "tipo": "lei",
+      "titulo": "Lei municipal nº 7.166, de 1996",
+      "subtitulo": "Parcelamento, ocupação e uso do solo de Belo Horizonte",
+      "autoria": "Município de Belo Horizonte",
+      "ano": "1996",
+      "link_nota": "consultar no portal da PBH",
+      "descricao": "Foi nesta lei que a agricultura urbana apareceu pela primeira vez na legislação da cidade, quinze anos antes da política específica. Vale como profundidade histórica: mostra que o tema entrou em BH pela porta do urbanismo.",
+      "temas": [
+        "agroecologia"
+      ],
+      "ambito": "Belo Horizonte"
+    },
+    {
+      "slug": "lei-11193-bh",
+      "grupo": "leis",
+      "tipo": "lei",
+      "titulo": "Lei municipal nº 11.193, de 13 de setembro de 2019",
+      "subtitulo": "Institui o Programa de Assistência Alimentar e Nutricional Emergencial (PAAN)",
+      "autoria": "Município de Belo Horizonte",
+      "ano": "2019",
+      "url": "https://prefeitura.pbh.gov.br/seguranca-alimentar-nutricional/legislacao",
+      "descricao": "Programa de resposta emergencial no campo alimentar. Entra aqui porque parte do que as hortas produzem circula por esses canais públicos de assistência.",
+      "temas": [
+        "seguranca-alimentar"
+      ],
+      "ambito": "Belo Horizonte"
+    },
+    {
+      "slug": "decreto-19008-bh",
+      "grupo": "leis",
+      "tipo": "decreto",
+      "titulo": "Decreto municipal nº 19.008, de 18 de fevereiro de 2025",
+      "subtitulo": "Regulamenta a Política de Cozinhas Comunitárias no Município",
+      "autoria": "Município de Belo Horizonte",
+      "ano": "2025",
+      "url": "https://prefeitura.pbh.gov.br/seguranca-alimentar-nutricional/conselhos/comusan",
+      "descricao": "A norma mais recente do conjunto. Interessa porque trata do outro extremo do sistema alimentar — o preparo coletivo — e porque cozinhas comunitárias e hortas costumam estar nos mesmos territórios.",
+      "temas": [
+        "seguranca-alimentar"
+      ],
+      "ambito": "Belo Horizonte"
+    },
+    {
+      "slug": "decreto-17772-bh",
+      "grupo": "leis",
+      "tipo": "decreto",
+      "titulo": "Decreto municipal nº 17.772, de 18 de novembro de 2021",
+      "subtitulo": "Institui o Sistema de Gestão da Assistência Alimentar",
+      "autoria": "Município de Belo Horizonte",
+      "ano": "2021",
+      "url": "https://prefeitura.pbh.gov.br/seguranca-alimentar-nutricional/legislacao",
+      "descricao": "Organiza a gestão da assistência alimentar no município. Compõe o arcabouço em que a política de agricultura urbana se apoia.",
+      "temas": [
+        "seguranca-alimentar"
+      ],
+      "ambito": "Belo Horizonte"
+    },
+    {
+      "slug": "lei-21146-mg",
+      "grupo": "leis",
+      "tipo": "lei",
+      "titulo": "Lei estadual nº 21.146, de 14 de janeiro de 2014",
+      "subtitulo": "Institui a Política Estadual de Agroecologia e Produção Orgânica (PEAPO)",
+      "autoria": "Estado de Minas Gerais",
+      "ano": "2014",
+      "url": "https://politicaspublicas.almg.gov.br/temas/certificacao_origem_qualidade/entenda/informacoes_gerais.html?tagNivel1=192&tagAtual=10075",
+      "descricao": "Minas foi o primeiro estado brasileiro a ter uma política de agroecologia. O ponto decisivo para este acervo está em quem ela reconhece como beneficiário prioritário: agricultores familiares, agricultores urbanos e povos e comunidades tradicionais. O agricultor urbano aparece como sujeito de direito, e não como caso excepcional.",
+      "temas": [
+        "agroecologia",
+        "comercializacao"
+      ],
+      "ambito": "Minas Gerais"
+    },
+    {
+      "slug": "decreto-7794-pnapo",
+      "grupo": "leis",
+      "tipo": "decreto",
+      "titulo": "Decreto federal nº 7.794, de 20 de agosto de 2012",
+      "subtitulo": "Institui a Política Nacional de Agroecologia e Produção Orgânica (PNAPO)",
+      "autoria": "Presidência da República",
+      "ano": "2012",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/decreto/d7794.htm",
+      "descricao": "Integra e articula as políticas indutoras da transição agroecológica no país. Vale ler junto com sua própria história: as duas instâncias de gestão da política, a CNAPO e a CIAPO, foram extintas em 2019 e retomadas por revisão do decreto em 2023. A descontinuidade é, ela mesma, um dado sobre como essas políticas se sustentam.",
+      "temas": [
+        "agroecologia"
+      ],
+      "ambito": "Brasil"
+    },
+    {
+      "slug": "lei-10831-organicos",
+      "grupo": "leis",
+      "tipo": "lei",
+      "titulo": "Lei federal nº 10.831, de 23 de dezembro de 2003",
+      "subtitulo": "Dispõe sobre a agricultura orgânica",
+      "autoria": "Presidência da República",
+      "ano": "2003",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/2003/L10.831.htm",
+      "descricao": "Define o que é, juridicamente, produção orgânica no Brasil. É a base da certificação e dos sistemas participativos de garantia — assunto que aparece sempre que uma horta decide vender o que produz.",
+      "temas": [
+        "agroecologia",
+        "comercializacao"
+      ],
+      "ambito": "Brasil"
+    },
+    {
+      "slug": "decreto-6323-organicos",
+      "grupo": "leis",
+      "tipo": "decreto",
+      "titulo": "Decreto federal nº 6.323, de 27 de dezembro de 2007",
+      "subtitulo": "Regulamenta a Lei nº 10.831/2003",
+      "autoria": "Presidência da República",
+      "ano": "2007",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/decreto/d6323.htm",
+      "descricao": "Detalha os mecanismos de controle e certificação da produção orgânica, incluindo a certificação participativa, que é a via mais acessível para grupos pequenos.",
+      "temas": [
+        "agroecologia",
+        "comercializacao"
+      ],
+      "ambito": "Brasil"
+    },
+    {
+      "slug": "agroecologia-em-rede",
+      "grupo": "plataformas",
       "tipo": "plataforma",
+      "titulo": "Agroecologia em Rede",
+      "autoria": "Articulação Nacional de Agroecologia e Cooperativa EITA",
+      "url": "https://agroecologia.org.br/2022/03/29/agroecologia-em-rede-lanca-plataforma-de-consulta-com-informacoes-sobre-agroecologia-no-brasil/",
+      "descricao": "Banco de dados nacional de experiências agroecológicas, navegável por mapa interativo, por listagem completa e por panoramas gráficos, com filtros por identidade dos sujeitos, abrangência territorial e tema. Construído em software livre. É a referência metodológica mais próxima do que este acervo tenta fazer em escala municipal.",
+      "temas": [
+        "agroecologia"
+      ],
+      "acessado_em": "2026-12-17",
+      "ambito": "Brasil"
+    },
+    {
+      "slug": "municipios-agroecologicos",
+      "grupo": "plataformas",
+      "tipo": "plataforma",
+      "titulo": "Municípios Agroecológicos",
+      "autoria": "Articulação Nacional de Agroecologia",
+      "url": "https://agroecologia.org.br/2020/11/13/movimento-agroecologico-lanca-mapa-interativo-com-experiencias-em-todo-o-pais/",
+      "descricao": "Mapa interativo com mais de setecentas políticas públicas de incentivo à agroecologia, agricultura familiar e segurança alimentar, levantadas em 520 municípios. Serve para situar o que BH faz diante do que outras cidades fizeram.",
+      "temas": [
+        "agroecologia",
+        "seguranca-alimentar"
+      ],
+      "acessado_em": "2026-12-17",
+      "ambito": "Brasil"
+    },
+    {
+      "slug": "100-politicas-upa",
+      "grupo": "plataformas",
+      "tipo": "plataforma",
+      "titulo": "Políticas Públicas de Agricultura Urbana",
+      "subtitulo": "Ficha sobre as Unidades Produtivas de Belo Horizonte",
+      "autoria": "Instituto Escolhas",
+      "ano": "2022",
+      "url": "https://100politicas.escolhas.org/estudo/unidades-produtivas-da-agricultura-urbana/",
+      "descricao": "Plataforma com cem experiências municipais de agricultura urbana, voltada sobretudo a gestores públicos. A ficha sobre BH descreve o passo a passo da implementação das unidades produtivas e lista os instrumentos legais que a sustentam — é um bom atalho para entender a política inteira de uma vez.",
+      "temas": [
+        "agroecologia",
+        "seguranca-alimentar"
+      ],
+      "acessado_em": "2026-12-17",
+      "ambito": "Brasil"
+    },
+    {
+      "slug": "pnaup-mds",
+      "grupo": "plataformas",
+      "tipo": "plataforma",
+      "titulo": "Programa Nacional de Agricultura Urbana e Periurbana",
+      "autoria": "Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome",
+      "url": "https://www.gov.br/mds/pt-br/acoes-e-programas/acesso-a-alimentos-e-a-agua/programa-nacional-de-agricultura-urbana-e-periurbana",
+      "descricao": "Reúne o guia de agendas municipais, a Plataforma Visão Agricultura Urbana e o mapeamento nacional de experiências de agricultura urbana e periurbana nos serviços de saúde e assistência social — este último realizado pelo MDS em parceria com a UFMG.",
+      "temas": [
+        "agroecologia",
+        "seguranca-alimentar"
+      ],
+      "acessado_em": "2026-12-17",
+      "ambito": "Brasil"
+    },
+    {
+      "slug": "sampa-mais-rural",
+      "grupo": "plataformas",
+      "tipo": "plataforma",
+      "titulo": "Sampa+Rural",
+      "autoria": "Prefeitura de São Paulo",
+      "link_nota": "link a confirmar",
+      "descricao": "Plataforma municipal que reúne agricultores e hortas urbanas, feiras e mercados, turismo rural e iniciativas de sociedade civil e pesquisa. Serve de espelho: mostra até onde uma prefeitura pode levar um acervo como este.",
+      "temas": [
+        "agroecologia",
+        "comercializacao"
+      ],
+      "ambito": "Brasil",
+      "fonte": "Prefeitura de São Paulo"
+    },
+    {
+      "slug": "mapa-feiras-organicas",
+      "grupo": "plataformas",
+      "tipo": "plataforma",
+      "titulo": "Mapa de Feiras Orgânicas",
+      "autoria": "Instituto Brasileiro de Defesa do Consumidor (Idec)",
+      "ano": "2012",
+      "link_nota": "link a confirmar",
+      "descricao": "Plataforma criada para aproximar consumidores e produtores de alimentos agroecológicos, reunindo feiras e pontos de venda em todo o país. Interessa à medida que o acervo avance sobre comercialização e escoamento.",
+      "temas": [
+        "comercializacao"
+      ],
+      "ambito": "Brasil"
+    },
+    {
+      "slug": "o-que-plantar",
+      "grupo": "ferramentas",
+      "tipo": "ferramenta",
       "titulo": "o que plantar",
       "autoria": "CRIA, Nativas Brasil e Redário",
-      "fonte": "",
-      "ano": 2026,
+      "ano": "2026",
       "url": "https://oqueplantar.org.br/",
-      "descricao": "Plataforma pública de apoio ao planejamento de restauração com vegetação nativa: mapa interativo, informação sobre espécies, diretório de viveiros e sementes, e dados abertos. A seção de procedências mostra as zonas de transferência de sementes — as áreas em que uma semente pode ser levada sem perder adaptação genética ao local de plantio — com cenários para 2060 e 2100. Útil para quem forma agrofloresta ou planta árvores nas hortas da cidade e precisa escolher espécies adequadas à região.",
-      "temas": ["agroecologia", "educacao"],
-      "acessado_em": "2026-12-17"
+      "descricao": "Ferramenta aberta de apoio ao planejamento de restauração com vegetação nativa: mapa interativo, informação sobre espécies, diretório de viveiros e sementes, dados abertos. Útil para quem forma agrofloresta ou planta árvores nas hortas da cidade e precisa escolher espécies adequadas à região.",
+      "temas": [
+        "agroecologia",
+        "educacao"
+      ],
+      "acessado_em": "2026-12-17",
+      "ambito": "Brasil"
     },
     {
       "slug": "zonas-transferencia-sementes",
-      "tipo": "artigo",
-      "titulo": "Brazil seed transfer zones: supporting seed sourcing for climate-resilient ecosystem restoration",
-      "autoria": "Silva e outros",
-      "fonte": "Plants, People, Planet",
-      "ano": 2026,
+      "grupo": "ferramentas",
+      "tipo": "ferramenta",
+      "titulo": "Zonas de transferência de sementes",
+      "subtitulo": "Seção da plataforma o que plantar",
+      "autoria": "CRIA, Nativas Brasil e Redário",
       "url": "https://oqueplantar.org.br/zona",
-      "descricao": "Artigo que fundamenta metodologicamente as zonas de transferência de sementes usadas pela plataforma o que plantar. Interessa a quem quer entender o critério por trás da recomendação de espécies, e não apenas aplicá-lo.",
-      "temas": ["agroecologia"],
-      "acessado_em": "2026-12-17"
+      "descricao": "Mostra até onde uma semente pode ser levada sem perder adaptação genética ao local de plantio, com cenários projetados para 2060 e 2100. É a resposta mais direta à pergunta de onde vem a muda que se planta aqui.",
+      "temas": [
+        "agroecologia"
+      ],
+      "acessado_em": "2026-12-17",
+      "ambito": "Brasil"
+    },
+    {
+      "slug": "plantio-mocambos",
+      "grupo": "ferramentas",
+      "tipo": "ferramenta",
+      "titulo": "Plantio",
+      "subtitulo": "Planejamento de sistemas agroflorestais e policultivos",
+      "autoria": "Rede Mocambos",
+      "url": "https://github.com/RedeMocambos/plantio",
+      "descricao": "Software livre de banco de dados distribuído e ferramentas visuais para planejar e acompanhar plantios de SAFs e policultivos, com previsão de colheita e ocupação do solo ao longo do tempo. Tecnicamente áspero, mas feito por uma rede comunitária e aberto de ponta a ponta.",
+      "temas": [
+        "agroecologia",
+        "educacao"
+      ],
+      "acessado_em": "2026-12-17",
+      "ambito": "Brasil"
+    },
+    {
+      "slug": "ups-pbh",
+      "grupo": "dados",
+      "tipo": "dados",
+      "titulo": "Unidades produtivas coletivas e comunitárias",
+      "subtitulo": "Lista oficial das unidades apoiadas pela prefeitura",
+      "autoria": "Prefeitura de Belo Horizonte",
+      "url": "https://prefeitura.pbh.gov.br/seguranca-alimentar-nutricional/fomento/sistemas-de-producao/coletivas-e-comunitarias",
+      "descricao": "Relação das unidades produtivas apoiadas pela prefeitura, com regional e endereço, além da descrição do processo de credenciamento. É a fonte oficial contra a qual este acervo pode ser conferido — e a lista a partir da qual ele pode crescer.",
+      "temas": [
+        "agroecologia",
+        "seguranca-alimentar"
+      ],
+      "acessado_em": "2026-12-17",
+      "ambito": "Belo Horizonte"
+    },
+    {
+      "slug": "bhmap",
+      "grupo": "dados",
+      "tipo": "dados",
+      "titulo": "BHMAP",
+      "subtitulo": "Visualizador de dados geográficos de Belo Horizonte",
+      "autoria": "Prodabel",
+      "url": "https://bhmap.pbh.gov.br",
+      "descricao": "Visualizador das camadas geográficas da cidade — regionais, bairros, lotes, equipamentos públicos. É daqui que sai a base cartográfica usada em mapeamentos como este.",
+      "temas": [
+        "educacao"
+      ],
+      "acessado_em": "2026-12-17",
+      "ambito": "Belo Horizonte"
+    },
+    {
+      "slug": "dados-abertos-pbh",
+      "grupo": "dados",
+      "tipo": "dados",
+      "titulo": "Portal de Dados Abertos da PBH",
+      "autoria": "Prefeitura de Belo Horizonte",
+      "url": "https://dados.pbh.gov.br",
+      "descricao": "Onde ficam os conjuntos de dados municipais para download, inclusive os arquivos geográficos das camadas do BHMAP.",
+      "temas": [
+        "educacao"
+      ],
+      "acessado_em": "2026-12-17",
+      "ambito": "Belo Horizonte"
+    },
+    {
+      "slug": "bhgeo",
+      "grupo": "dados",
+      "tipo": "dados",
+      "titulo": "BHGEO",
+      "subtitulo": "Infraestrutura de Dados Espaciais de Belo Horizonte",
+      "autoria": "Prodabel",
+      "url": "https://prefeitura.pbh.gov.br/prodabel/bhgeo",
+      "descricao": "Portal que organiza a infraestrutura de dados espaciais do município: catálogo de metadados, dicionário de dados, acesso por geosserviços e tutoriais. Para quem vai trabalhar com os dados, e não apenas olhá-los.",
+      "temas": [
+        "educacao"
+      ],
+      "acessado_em": "2026-12-17",
+      "ambito": "Belo Horizonte"
+    },
+    {
+      "slug": "mapbiomas-vegetacao-urbana",
+      "grupo": "dados",
+      "tipo": "dados",
+      "titulo": "MapBiomas — Vegetação Urbana",
+      "autoria": "MapBiomas",
+      "url": "https://brasil.mapbiomas.org/iniciativas-e-produtos/cobertura-e-uso-da-terra/areas-urbanizadas/vegetacao-urbana/",
+      "descricao": "Detalha a vegetação dentro das áreas urbanizadas do país em série anual, de 1985 a 2025, a partir do mapeamento de cobertura de 30 metros. Permite tratar cobertura vegetal e ilha de calor com série histórica, em vez de impressão.",
+      "temas": [
+        "educacao"
+      ],
+      "acessado_em": "2026-12-17",
+      "ambito": "Brasil"
     },
     {
       "slug": "relatorio-onde-aterrar",
+      "grupo": "estudos",
       "tipo": "relatorio",
       "titulo": "Onde aterrar em Belo Horizonte: relatório final",
       "autoria": "Rede ECOS",
-      "fonte": "FACE/UFMG — Edital APUBH-UFMG+ 01/2025",
-      "ano": 2026,
-      "url": "",
+      "ano": "2026",
+      "link_nota": "sem link público",
       "descricao": "Relatório do projeto de extensão que deu origem a esta plataforma. Descreve o percurso metodológico — leitura coletiva, identificação participativa dos lugares, cartografia social e etnofotografia — e sistematiza os 35 lugares de aterragem mapeados na cidade.",
-      "temas": ["agroecologia", "educacao", "seguranca-alimentar"],
-      "acessado_em": ""
+      "temas": [
+        "agroecologia",
+        "educacao",
+        "seguranca-alimentar"
+      ],
+      "ambito": "Belo Horizonte",
+      "fonte": "FACE/UFMG — Edital APUBH-UFMG+ 01/2025"
     },
     {
       "slug": "verbetes-criticos",
+      "grupo": "estudos",
       "tipo": "livro",
       "titulo": "Verbetes críticos da transição energética e outros temas",
       "autoria": "Rede ECOS (org.)",
-      "fonte": "FACE/UFMG",
-      "ano": null,
-      "url": "",
-      "descricao": "Coletânea de verbetes produzida pelo núcleo a partir da disciplina (Pós)(Neo)Extrativismo. Base conceitual de parte do dicionário deste site.",
-      "temas": ["educacao"],
-      "acessado_em": ""
+      "link_nota": "sem link público",
+      "descricao": "Coletânea de verbetes produzida pelo núcleo a partir da disciplina (Pós)(Neo)Extrativismo. É a base conceitual de parte do dicionário deste site.",
+      "temas": [
+        "educacao"
+      ],
+      "ambito": "Belo Horizonte",
+      "fonte": "FACE/UFMG"
+    },
+    {
+      "slug": "20-anos-agricultura-urbana",
+      "grupo": "estudos",
+      "tipo": "artigo",
+      "titulo": "Construção do conhecimento, organização social e políticas públicas de agricultura urbana no Brasil",
+      "subtitulo": "Vinte anos em retrospectiva e perspectivas de avanço",
+      "autoria": "Revista Brasileira de Agroecologia",
+      "url": "https://periodicos.unb.br/index.php/rbagroecologia/article/view/62544",
+      "descricao": "Balanço de duas décadas de política e organização social em torno da agricultura urbana, com análise dos sistemas de cadastro de quatro ministérios. Boa porta de entrada para quem quer entender por que as políticas avançam e recuam.",
+      "temas": [
+        "agroecologia",
+        "seguranca-alimentar"
+      ],
+      "acessado_em": "2026-12-17",
+      "ambito": "Brasil"
+    },
+    {
+      "slug": "hortas-baixo-onca",
+      "grupo": "estudos",
+      "tipo": "artigo",
+      "titulo": "As hortas comunitárias do Baixo Onça: coletividades e natureza na periferia",
+      "autoria": "Boletim Alfenense de Geografia",
+      "url": "https://publicacoes.unifal-mg.edu.br/revistas/index.php/boletimalfenensedegeografia/article/view/2916",
+      "descricao": "Estudo sobre as hortas comunitárias do Baixo Onça, articulando produção de alimentos, luta socioambiental e organização comunitária. Trata do mesmo território da Horta do Ribeiro de Abreu e da Horta Familiar Novo Aarão Reis.",
+      "temas": [
+        "agroecologia",
+        "seguranca-alimentar"
+      ],
+      "acessado_em": "2026-12-17",
+      "ambito": "Belo Horizonte"
+    },
+    {
+      "slug": "agricultura-urbana-sp-bh",
+      "grupo": "estudos",
+      "tipo": "artigo",
+      "titulo": "Políticas públicas de agricultura urbana em Belo Horizonte e São Paulo",
+      "subtitulo": "Um processo de inclusão nos planos de desenvolvimento urbano",
+      "autoria": "Confins — Revue franco-brésilienne de géographie",
+      "url": "https://journals.openedition.org/confins/52590?lang=pt",
+      "descricao": "Compara os dois caminhos municipais e reconstitui como a agricultura urbana foi incorporada ao planejamento metropolitano de BH, em 2009, com participação de professores da UFMG.",
+      "temas": [
+        "agroecologia"
+      ],
+      "acessado_em": "2026-12-17",
+      "ambito": "Belo Horizonte",
+      "fonte": "Belo Horizonte e São Paulo"
+    },
+    {
+      "slug": "mufpp-marco",
+      "grupo": "estudos",
+      "tipo": "relatorio",
+      "titulo": "Pacto de Milão sobre Política de Alimentação Urbana: marco de acompanhamento",
+      "autoria": "FAO",
+      "url": "https://openknowledge.fao.org/server/api/core/bitstreams/11d17448-3958-4aa6-a3d3-77b3c13c011f/content",
+      "descricao": "Os 44 indicadores das seis linhas de trabalho do Pacto de Milão, relacionados às metas dos ODS. Belo Horizonte é cidade signatária e coordena o comitê diretivo do pacto para a América do Sul, ao lado de Rosário; em 2025 recebeu menção especial no prêmio da rede, na categoria de produção de alimentos.",
+      "temas": [
+        "seguranca-alimentar",
+        "agroecologia"
+      ],
+      "acessado_em": "2026-12-17",
+      "ambito": "Internacional"
     }
   ]
 }
