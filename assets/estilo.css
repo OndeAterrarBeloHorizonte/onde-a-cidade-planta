@@ -13,8 +13,9 @@
   --traco:       #1e6432;
   --foco:        #1e6432;
   --verde-fundo: #1e6432;
-  --verde-vivo:  #5cbb3e;
-  --azul-marca:  #244884;
+  --verde-vivo:  #73ab44;
+  --azul-marca:  #004c87;
+  --titulo:      #004c87;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -31,8 +32,9 @@
     --traco:       #7fb963;
     --foco:        #a7d08c;
     --verde-fundo: #2c7a41;
-    --verde-vivo:  #76cc58;
-    --azul-marca:  #6f9bdc;
+    --verde-vivo:  #8cc455;
+    --azul-marca:  #7fb0e8;
+    --titulo:      #9cc4ef;
   }
 }
 
@@ -68,7 +70,9 @@ a:focus-visible, button:focus-visible, li:focus-visible {
 
 nav {
   position: sticky; top: 0; z-index: 500;
-  border-top: 4px solid var(--verde-fundo);
+  border-top: 4px solid transparent;
+  border-image: linear-gradient(90deg,
+    var(--verde-vivo) 0%, var(--verde-fundo) 34%, var(--azul-marca) 72%) 1;
   background: color-mix(in srgb, var(--papel) 88%, transparent);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--linha);
@@ -85,9 +89,10 @@ nav .vinculos a {
   padding: 6px 0; border-bottom: 2px solid transparent;
   font-family: "Archivo", sans-serif;
 }
-nav .vinculos a:hover { color: var(--verde-fundo); }
+nav .vinculos a:hover { color: var(--azul-marca); }
 nav .vinculos a.ativa { color: var(--tinta); border-bottom-color: var(--verde-vivo); }
-nav .marca { color: inherit; }
+nav .marca { color: var(--titulo); }
+nav .marca .nome-marca { color: var(--verde-fundo); }
 
 /* ---------- abertura ---------- */
 
@@ -97,6 +102,7 @@ nav .marca { color: inherit; }
   gap: 48px; align-items: center;
 }
 .texto-abertura h1 {
+  color: var(--titulo);
   font-size: clamp(42px, 6.4vw, 78px);
   font-stretch: 125%;
   font-weight: 700;
@@ -107,7 +113,7 @@ nav .marca { color: inherit; }
 .texto-abertura > p { font-size: 19px; max-width: 34ch; margin: 0 0 28px; color: var(--tinta-fraca); }
 .numeros { display: flex; gap: 38px; }
 .numeros div { line-height: 1.25; }
-.numeros .n { font-family: "Archivo", sans-serif; font-stretch: 125%; font-weight: 700; font-size: 34px; letter-spacing: -0.02em; }
+.numeros .n { color: var(--titulo); font-family: "Archivo", sans-serif; font-stretch: 125%; font-weight: 700; font-size: 34px; letter-spacing: -0.02em; }
 .numeros .r { font-size: 13px; color: var(--tinta-fraca); }
 
 .silhueta { width: 100%; height: auto; overflow: visible; }
@@ -137,6 +143,7 @@ section > .envelope > h2::before {
   margin-bottom: 18px;
 }
 section h2 {
+  color: var(--titulo);
   font-size: clamp(26px, 3vw, 34px);
   font-stretch: 118%;
   font-weight: 700;
@@ -235,6 +242,7 @@ th { font-family: "Archivo", sans-serif; font-weight: 600; color: var(--tinta-fr
 .ficha .voltar { font-size: 14px; color: var(--tinta-fraca); text-decoration: none; }
 .ficha .voltar:hover { color: var(--tinta); }
 .ficha h1 {
+  color: var(--titulo);
   font-size: clamp(32px, 4.6vw, 52px); font-stretch: 118%; font-weight: 700;
   letter-spacing: -0.028em; line-height: 1.04; margin: 20px 0 6px; max-width: 20ch;
 }
@@ -257,7 +265,7 @@ th { font-family: "Archivo", sans-serif; font-weight: 600; color: var(--tinta-fr
 
 footer { border-top: 1px solid var(--linha); padding: 48px 0 72px; font-size: 14px; color: var(--tinta-fraca); }
 footer .envelope { display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px; }
-footer h3 { font-family: "Archivo", sans-serif; font-size: 13px; font-weight: 600; color: var(--verde-fundo); margin: 0 0 10px; }
+footer h3 { font-family: "Archivo", sans-serif; font-size: 13px; font-weight: 600; color: var(--titulo); margin: 0 0 10px; }
 footer p, footer li { max-width: 40ch; }
 footer ul { list-style: none; margin: 0; padding: 0; }
 footer li { margin-bottom: 5px; }
@@ -445,7 +453,8 @@ footer::before {
   .barra-rede .grupo-filtro { align-items: flex-start; flex-direction: column; gap: 7px; }
   .ficha-filtro { flex: 0 0 auto; }
   .ficha-filtro { font-size: 12px; padding: 8px 10px; }
-  .ficha h1 { font-size: clamp(26px, 7.4vw, 34px); }
+  .ficha h1 {
+  color: var(--titulo); font-size: clamp(26px, 7.4vw, 34px); }
   /* No celular a foto e os dados vêm antes do texto: é o que ancora a leitura. */
   .ficha .corpo { gap: 26px; display: flex; flex-direction: column; margin-top: 24px; }
   .ficha .corpo > div:last-child { order: -1; }
@@ -582,6 +591,7 @@ footer::before {
 
 .verbete { padding: 30px 0; border-top: 1px solid var(--linha); max-width: 68ch; }
 .verbete:first-child { border-top: 0; padding-top: 4px; }
+.verbete h3 { color: var(--titulo); }
 .verbete h3 {
   font-family: "Archivo", sans-serif; font-stretch: 112%;
   font-size: 23px; font-weight: 600; letter-spacing: -0.018em;
@@ -605,13 +615,14 @@ footer::before {
   font-family: "Archivo", sans-serif; font-size: 12px;
   color: var(--verde-fundo); margin: 0 0 6px;
 }
+.material h3 { color: var(--titulo); }
 .material h3 {
   font-family: "Archivo", sans-serif; font-stretch: 112%;
   font-size: 21px; font-weight: 600; letter-spacing: -0.015em;
   margin: 0 0 6px; line-height: 1.22;
 }
 .material h3 a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--linha); }
-.material h3 a:hover { border-bottom-color: var(--verde-fundo); color: var(--verde-fundo); }
+.material h3 a:hover { border-bottom-color: var(--verde-vivo); color: var(--verde-fundo); }
 .sem-link {
   display: inline-block; white-space: nowrap;
   font-family: "Archivo", sans-serif; font-size: 11px;
@@ -640,6 +651,7 @@ footer::before {
   gap: 0 44px;
 }
 .organizacao { padding: 26px 0; border-top: 1px solid var(--linha); }
+.organizacao h3 { color: var(--titulo); }
 .organizacao h3 {
   font-family: "Archivo", sans-serif; font-stretch: 112%;
   font-size: 20px; font-weight: 600; letter-spacing: -0.015em;
