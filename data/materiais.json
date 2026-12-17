@@ -1,0 +1,60 @@
+{
+  "tipos": [
+    { "id": "plataforma", "rotulo": "Plataforma" },
+    { "id": "artigo", "rotulo": "Artigo" },
+    { "id": "relatorio", "rotulo": "Relatório" },
+    { "id": "livro", "rotulo": "Livro" },
+    { "id": "video", "rotulo": "Vídeo" },
+    { "id": "legislacao", "rotulo": "Legislação" }
+  ],
+  "materiais": [
+    {
+      "slug": "o-que-plantar",
+      "tipo": "plataforma",
+      "titulo": "o que plantar",
+      "autoria": "CRIA, Nativas Brasil e Redário",
+      "fonte": "",
+      "ano": 2026,
+      "url": "https://oqueplantar.org.br/",
+      "descricao": "Plataforma pública de apoio ao planejamento de restauração com vegetação nativa: mapa interativo, informação sobre espécies, diretório de viveiros e sementes, e dados abertos. A seção de procedências mostra as zonas de transferência de sementes — as áreas em que uma semente pode ser levada sem perder adaptação genética ao local de plantio — com cenários para 2060 e 2100. Útil para quem forma agrofloresta ou planta árvores nas hortas da cidade e precisa escolher espécies adequadas à região.",
+      "temas": ["agroecologia", "educacao"],
+      "acessado_em": "2026-12-17"
+    },
+    {
+      "slug": "zonas-transferencia-sementes",
+      "tipo": "artigo",
+      "titulo": "Brazil seed transfer zones: supporting seed sourcing for climate-resilient ecosystem restoration",
+      "autoria": "Silva e outros",
+      "fonte": "Plants, People, Planet",
+      "ano": 2026,
+      "url": "https://oqueplantar.org.br/zona",
+      "descricao": "Artigo que fundamenta metodologicamente as zonas de transferência de sementes usadas pela plataforma o que plantar. Interessa a quem quer entender o critério por trás da recomendação de espécies, e não apenas aplicá-lo.",
+      "temas": ["agroecologia"],
+      "acessado_em": "2026-12-17"
+    },
+    {
+      "slug": "relatorio-onde-aterrar",
+      "tipo": "relatorio",
+      "titulo": "Onde aterrar em Belo Horizonte: relatório final",
+      "autoria": "Rede ECOS",
+      "fonte": "FACE/UFMG — Edital APUBH-UFMG+ 01/2025",
+      "ano": 2026,
+      "url": "",
+      "descricao": "Relatório do projeto de extensão que deu origem a esta plataforma. Descreve o percurso metodológico — leitura coletiva, identificação participativa dos lugares, cartografia social e etnofotografia — e sistematiza os 35 lugares de aterragem mapeados na cidade.",
+      "temas": ["agroecologia", "educacao", "seguranca-alimentar"],
+      "acessado_em": ""
+    },
+    {
+      "slug": "verbetes-criticos",
+      "tipo": "livro",
+      "titulo": "Verbetes críticos da transição energética e outros temas",
+      "autoria": "Rede ECOS (org.)",
+      "fonte": "FACE/UFMG",
+      "ano": null,
+      "url": "",
+      "descricao": "Coletânea de verbetes produzida pelo núcleo a partir da disciplina (Pós)(Neo)Extrativismo. Base conceitual de parte do dicionário deste site.",
+      "temas": ["educacao"],
+      "acessado_em": ""
+    }
+  ]
+}

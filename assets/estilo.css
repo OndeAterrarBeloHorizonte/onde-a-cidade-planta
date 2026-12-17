@@ -588,3 +588,40 @@ footer::before {
   .rotulo-longo { display: none; }
   .rotulo-curto { display: inline; }
 }
+
+/* ---------- biblioteca ---------- */
+
+.barra-biblioteca { margin-top: 4px; margin-bottom: 30px; }
+.material { padding: 28px 0; border-top: 1px solid var(--linha); max-width: 74ch; }
+.material:first-child { border-top: 0; padding-top: 4px; }
+.tipo-material {
+  font-family: "Archivo", sans-serif; font-size: 12px;
+  color: var(--verde-fundo); margin: 0 0 6px;
+}
+.material h3 {
+  font-family: "Archivo", sans-serif; font-stretch: 112%;
+  font-size: 21px; font-weight: 600; letter-spacing: -0.015em;
+  margin: 0 0 6px; line-height: 1.22;
+}
+.material h3 a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--linha); }
+.material h3 a:hover { border-bottom-color: var(--verde-fundo); color: var(--verde-fundo); }
+.sem-link {
+  display: inline-block; white-space: nowrap;
+  font-family: "Archivo", sans-serif; font-size: 11px;
+  color: var(--tinta-fraca); border: 1px solid var(--linha);
+  border-radius: 999px; padding: 1px 9px; margin-left: 10px;
+}
+.credito-material { font-size: 14px; color: var(--tinta-fraca); margin: 0 0 12px; }
+.nota-material { margin: 0 0 14px; }
+.rodape-material { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0; }
+.rodape-material .tema {
+  font-family: "Archivo", sans-serif; font-size: 12px; color: var(--tinta-fraca);
+  border: 1px solid var(--linha); border-radius: 999px; padding: 3px 10px;
+}
+.rodape-material .acesso {
+  font-family: "Archivo", sans-serif; font-size: 12px;
+  color: var(--tinta-fraca); margin-left: auto;
+}
+@media (max-width: 760px) {
+  .rodape-material .acesso { margin-left: 0; width: 100%; }
+}
